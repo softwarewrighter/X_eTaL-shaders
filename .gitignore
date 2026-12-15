@@ -1,0 +1,31 @@
+# cargo
+/target/
+**/*.rs.bk
+
+# the pinned clones, built tools, rendered images, caches
+/work/
+/bin/
+/tmp/
+
+# reg-rs: .rgt + .out/.err baselines are committed; .tdb* files are caches
+*.tdb*
+
+# agentrail raw session transcripts (large, local only)
+.agentrail/sessions/*.jsonl
+.agentrail-archive/*/sessions/*.jsonl
+
+# Claude Code local state
+.claude/*
+!.claude/commands/
+
+# the built site: published as the gh-pages branch, never tracked on main
+/pages/
+crates/shader-studio/dist/
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+*.tmp

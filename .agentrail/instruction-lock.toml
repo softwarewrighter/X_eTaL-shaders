@@ -1,0 +1,4 @@
+profile = "default"
+content_hash = "ccec47f9fba16062"
+updated_at = "2026-12-15T13:12:39"
+targets = ["CLAUDE.md"]

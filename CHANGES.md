@@ -1,0 +1,15 @@
+# Changes
+
+Every commit, newest first, grouped by day in Pacific time, as
+committed. Each line begins with the commit's time and a category
+(`14:05` then `feat`, as below).
+
+Categories: `feat` new capability, `fix` a bug or wrong behavior,
+`refactor` structure without behavior change, `test` tests only,
+`build` build and tooling, `docs` documentation, `design` a decision
+recorded, `plan` saga planning and reordering, `chore` agentrail
+bookkeeping (step complete, saga archive).
+
+## 2026-12-15
+
+- 13:13 `plan` docs/plan.md: shaders as a checked profile of X_eTaL, with macros for declarations, compiled to WGSL through X_eTaL-gpu's lowering and to other targets through Naga; decisions S1 to S15; what the lowering accepts and refuses today, measured. Nine sagas: Saga 1 (proof, seven steps) active in agentrail; Sagas 2 to 5 (dsl, witness, surface, studio) written out in sagas/, started by scripts/start-saga.sh; 6 to 9 outlined. README, CLAUDE.md (AGENTS.md its symlink), LICENSE, COPYRIGHT, asks for X_eTaL, X_eTaL-gpu, X_eTaL-graphics and X_eTaL-libraries, docs/research.pdf and its text.

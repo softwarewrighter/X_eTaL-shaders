@@ -1,0 +1,8 @@
+number = 6
+slug = "triangle"
+status = "pending"
+description = "Saga 1 step 6: triangle (docs/plan.md S11, S13, S14). Draw with a compiled sh..."
+role = "production"
+context_files = []
+created_at = "2026-12-15T13:12:51"
+commits = []

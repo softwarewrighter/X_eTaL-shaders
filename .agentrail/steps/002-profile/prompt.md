@@ -1,0 +1,6 @@
+Saga 1 step 2: profile (docs/plan.md S1, S3, S6, S7, S8). Write docs/shader-profile.md, the definition of what a shader may contain and what its numbers mean, and the checks that enforce it.
+- The subset: for each X_eTaL construct, supported, refused or later, with the reason. Start from X_eTaL-gpu's components/lower/README.md and the probes; the research's table (section 7) is a list of questions, not answers.
+- The number policy, one section each for the items of S6: Float to f32, Int to i32, literals, positions from 1, row order and matrices, floored division, the order of a fold, NaN, infinity, division by zero, `^` with a negative base, empty arrays. For each say what X_eTaL does (run bin/xetal), what WGSL promises (cite the specification's section), and which we choose: defined, refused, or the author's to avoid.
+- The crate for the checks, over the lowered XIR program: f64 to f32 and i64 to i32 with literals checked (`x * 1e300` is refused: the lowering accepts it), written positions, shapes the interface cannot hold, run-time guards refused with their message (S7).
+- Every line of the document has a test naming it, either a function that passes or one in tests/compile-fail/ with its exact message.
+Done when the gate runs the profile's tests and no line of the document is without one.

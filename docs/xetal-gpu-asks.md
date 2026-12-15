@@ -1,0 +1,22 @@
+# Asks for X_eTaL-gpu
+
+What this repository needs from X_eTaL-gpu, whose lowering and IR it
+uses at `GPU_COMMIT` (docs/plan.md S4), in the family's form
+(X_eTaL-overview `docs/process.md`). Each was found on 2026-12-15 by
+calling `lower_function` at X_eTaL-gpu 9766314.
+
+| # | Status | Kind | Ask | Needed by | Workaround |
+| - | ------ | ---- | --- | --------- | ---------- |
+| GP1 | not yet taken | refactor | `components/lower` and `components/xir` kept building on the X_eTaL that X_eTaL-graphics and X_eTaL-extensions pin (c8b09e7a today: it does), and their public functions treated as an API with a second user | Saga 1 on | `GPU_COMMIT` moved only after a trial build |
+| GP2 | not yet taken (its own G9 asks X_eTaL the same) | feature | a tuple result as several program outputs: `{ p c -> ((p c_at 0.0 1.0), c) }` is refused with "the function gives a tuple, which the device cannot return" | vertex stages (Saga 2 step 5) | one lowering per component, through a wrapper `{ p c -> (a, b) := p f c` newline `a }`, which lowers; common work is then merged here |
+| GP3 | not yet taken | feature | map operations for `a_tan`, `t_anh`, `e_rf` and `c_eiling`: each refused as "outside the subset the device runs" | environment lookups, tone curves, patterns (Sagas 4 and 6) | `c_eiling` as `n_eg f_loor n_eg x`; none for the others |
+| GP4 | not yet taken | feature | an opaque operation: a named function the caller registers, with its result type, kept in XIR as a call and given meaning by the backend (texture sampling, screen-space derivatives) | textures and derivatives (Saga 6) | `surface-v1` receives the texture's color as an input, already sampled |
+| GP5 | not yet taken | feature | `lower_function_regions` without starting a thread (or with the caller choosing), so that it runs in a browser | Saga 5 step 3 | to be tried there: the 64 MB stack may not be needed for functions of a shader's size |
+| GP6 | not yet taken | feature | source lines from `lower_function`: every value it makes is recorded as "the accelerated function", and a refusal has no line | the source map and errors (Saga 1 step 5, Saga 2 step 7) | the function's name only, until then |
+| GP7 | not yet taken (supports X_eTaL-extensions' E12) | feature | a WGSL compute backend for XIR, on a wgpu device the caller gives | Saga 7 | none needed before it |
+
+## Offers
+
+- The WGSL spelling of every XIR map, reduction and structural
+  operation, with tests (Saga 1 step 3), as the start of GP7.
+- A test set of shader-shaped functions for the lowering.
