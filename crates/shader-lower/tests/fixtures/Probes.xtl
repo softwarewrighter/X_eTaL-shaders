@@ -21,7 +21,7 @@ l:g_radient := { uv t ->
 }
 
 ## 0 or 1: a checkerboard of eighths.
-l:c_hecker := { uv -> 2 m_od '+ r_/ f_loor uv * 8.0 }
+l:c_hecker := { uv -> ('+ r_/ f_loor uv * 8.0) m_od 2 }
 
 l:s_aturate := { x -> 0.0 m_ax 1.0 m_in x }
 l:s_wizzle := { c -> 3 2 1 s_elect c }

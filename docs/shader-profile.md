@@ -42,7 +42,7 @@ every other shape follows from them while compiling.
 | `t_able` | yes, with an arithmetic function | `t_abled` |
 | `r_/` with `+ * m_ax m_in`, along an axis or not | yes | `a_long` |
 | `s_hape t_ally` | yes: numbers known while compiling | `s_hapes` |
-| `cond ? a`, then the other case | yes, the condition one Bool; only the case taken counts | `b_ranch` |
+| `cond ? a`, then the other case | yes, the condition one Bool; both cases may be computed and one is selected | `b_ranch` |
 | `p_ower` | yes, a count known while compiling | `l_oop` |
 | `e_ach` | yes, over the single numbers of a vector | `e_achItem` |
 
@@ -203,8 +203,9 @@ and the interface file answer for the order of the numbers.
 
 ### A fold goes from the right
 
-`'+ r_/ x` adds the last two items first. A WGSL compiler may reorder
-a sum (15.7.5), and `dot` promises only the accuracy of one
+`'+ r_/ x` adds the last two items first, and the emitter writes it
+so, or as WGSL's `dot` for a sum of products. A WGSL compiler may
+reorder a sum (15.7.5), and `dot` promises only the accuracy of one
 (15.7.4.1). So a fold agrees with the evaluator within a tolerance,
 not bit for bit.
 

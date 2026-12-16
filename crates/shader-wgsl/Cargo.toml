@@ -1,0 +1,18 @@
+[package]
+name = "shader-wgsl"
+description = "A program of the shader profile as one readable WGSL function"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+wgsl-text.workspace = true
+xetal-gpu-xir.workspace = true
+
+[dev-dependencies]
+naga = { workspace = true, features = ["wgsl-in"] }
+shader-lower.workspace = true
+shader-profile.workspace = true

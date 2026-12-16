@@ -51,7 +51,8 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Just started: no shader comes out yet.** What a shader may contain is
+**Just started.** Functions become WGSL in the tests (`tests/golden/`
+holds it); there is no command to run yet. What a shader may contain is
 defined in [`docs/shader-profile.md`](docs/shader-profile.md); the plan is
 [`docs/plan.md`](docs/plan.md). Trials behind it showed that
 X_eTaL-gpu's translator already accepts the functions a shader needs
@@ -60,7 +61,7 @@ does not.
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| proof | one function compiled, drawn, and matched with a hand-written shader | started: the rules for what a shader may contain are written and enforced; no shader text yet |
+| proof | one function compiled, drawn, and matched with a hand-written shader | started: a function becomes checked, validated WGSL; not drawn yet, and no command yet |
 | dsl | the macro library, uniforms, vertex stages, branches and loops | planned |
 | witness | GPU results compared with the evaluator's; Metal, Vulkan, Direct3D, OpenGL | planned |
 | surface | lighting, a CRT display and moving instances in X_eTaL-graphics | planned |

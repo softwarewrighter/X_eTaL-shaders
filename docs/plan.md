@@ -243,7 +243,7 @@ xetal-shader bench FILE
 ## Layout
 
 ```
-crates/        shader-lower shader-profile shader-module shader-wgsl shader-interface shader-cli
+crates/        shader-lower shader-profile wgsl-text shader-wgsl shader-module shader-interface shader-cli
                shader-gpu (the test harness), later shader-studio
                (planned names, settled per step; split as sw-checklist asks)
 libs/Shader/   src/ (Shader.xtlm, Shader.xtl) tests/ demos/ docs/
@@ -389,3 +389,12 @@ question and measure before it is a saga.
   ending in `.xtl` (`shader-lower` does). That gives its `l:` exports,
   not the `u:` functions of a program, and not a `.xtlm` beside it (ask
   GP8; it matters from Saga 2 step 3).
+- **A value nobody uses leaves no text.** The emitter writes only what
+  the result needs, so it looks for leftover checks and 64-bit numbers
+  before it starts; a test holds a check nothing uses.
+- **Valid WGSL may still be wrong.** Naga checks types, not meaning. On
+  2026-12-16 each function of `tests/golden/`, and other shapes of them
+  (116 runs), was run on an Apple M1 Max (Metal) from a throwaway
+  program and agreed with the XIR interpreter in f32, the worst by
+  2.5e-7. That program is not in the repository; step 6's harness is
+  where such a test belongs.
