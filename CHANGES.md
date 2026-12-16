@@ -12,6 +12,7 @@ bookkeeping (step complete, saga archive).
 
 ## 2026-12-15
 
+- 19:35 `chore` Saga 1 step 2 (profile) complete.
 - 19:29 `feat` The shader profile (Saga 1 step 2): docs/shader-profile.md defines what a shader may contain and what its numbers become, and crates/shader-profile enforces it on the lowered program, giving it in f32 and i32 or every reason it is refused. Each line of the document names its test: 36 accepted functions compared with the evaluator, 39 refusals with their exact messages. Ask GP9 added; step 3's prompt says what the profile leaves to the emitter.
 - 16:21 `chore` Saga 1 step 1 (scaffold) complete.
 - 16:16 `build` The repository builds and checks itself (Saga 1 step 1): pins for X_eTaL, X_eTaL-gpu, X_eTaL-graphics and X_eTaL-libraries, fetched into work/ by scripts/toolchain.sh; a Cargo workspace; the gate. crates/shader-lower: a function of a library file lowered by X_eTaL-gpu's lowering for given argument types, tested on the functions of the plan's table, the GGX BRDF included (81 values), and on what is refused. Ask GP8 added.
