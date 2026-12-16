@@ -1,3 +1,14 @@
+<p align="center">
+  <b><a href="https://softwarewrighter.github.io/X_eTaL-shaders/">Try it live in your browser</a></b>
+  -- shaders written in X_eTaL, the WGSL they become, and the moving
+  pictures they draw through WebGPU (current Chrome or Edge, Safari 26
+  or later)
+</p>
+
+<p align="center">
+  <a href="https://softwarewrighter.github.io/X_eTaL-shaders/"><img src="images/live-demo.png" alt="The live demo in Chrome: a ball with an orange and blue checkered pattern, lit from the upper right; buttons for the ball, waves, horizon, rings and light shaders above it; below it the X_eTaL function and the WGSL the compiler wrote from it" width="640"></a>
+</p>
+
 # X_eTaL-shaders
 
 Shaders written in [X_eTaL](https://github.com/softwarewrighter/X_eTaL),
@@ -21,7 +32,7 @@ c * 0.0 m_ax '+ r_/ n * l
 with no vector types to declare and no special multiplication: a color
 times a number is an array times a number.
 
-This repository is to compile such functions to shaders. The language
+This repository compiles such functions to shaders. The language
 does not change. A shader is X_eTaL inside a checked subset, so the
 same function also runs in the X_eTaL evaluator, where it can be
 tested without a GPU, and whose answer the GPU must reproduce. Macros
@@ -51,8 +62,10 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Just started.** Functions become WGSL in the tests (`tests/golden/`
-holds it); there is no command to run yet. What a shader may contain is
+**Early.** Functions without loops become WGSL: the live demo draws five
+of them (`examples/live/`), and `tests/golden/` holds more. The page's
+shaders are compiled when it is built, not in the browser, and there is
+no command for your own files yet. What a shader may contain is
 defined in [`docs/shader-profile.md`](docs/shader-profile.md); the plan is
 [`docs/plan.md`](docs/plan.md). Trials behind it showed that
 X_eTaL-gpu's translator already accepts the functions a shader needs
@@ -61,7 +74,7 @@ does not.
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| proof | one function compiled, drawn, and matched with a hand-written shader | started: a function becomes checked, validated WGSL; not drawn yet, and no command yet |
+| proof | one function compiled, drawn, and matched with a hand-written shader | started: functions become checked, validated WGSL, and the live demo draws some; not compared with a hand-written shader yet |
 | dsl | the macro library, uniforms, vertex stages, branches and loops | planned |
 | witness | GPU results compared with the evaluator's; Metal, Vulkan, Direct3D, OpenGL | planned |
 | surface | lighting, a CRT display and moving instances in X_eTaL-graphics | planned |
@@ -74,6 +87,7 @@ Requirements: git, bash, [Rust](https://rustup.rs/) (the version in
 `rust-toolchain.toml`), [`just`](https://github.com/casey/just),
 [`reg-rs`](https://github.com/softwarewrighter/reg-rs), `sw-checklist`
 and `sw-markdown-checker`. No GPU is needed.
+`just serve` needs `basic-http-server`.
 
 ```bash
 git clone https://github.com/softwarewrighter/X_eTaL-shaders
@@ -81,6 +95,8 @@ cd X_eTaL-shaders
 just toolchain     # X_eTaL and its sibling repositories at pinned commits, into work/
 just test          # the crates and libraries
 just gate          # every check
+just pages         # the live demo, into pages/
+just serve         # on this machine: http://localhost:8137/
 ```
 
 The crates build only after `just toolchain`: they use X_eTaL-gpu's and

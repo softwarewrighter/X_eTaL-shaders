@@ -15,7 +15,8 @@ const NEAR: f64 = 1e-6;
 
 #[test]
 fn each_agrees_with_the_evaluator() {
-    for case in cases(&root("tests/profile/Profile.xtl")) {
+    let files = ["tests/profile/Profile.xtl", "examples/live/Live.xtl"];
+    for case in files.iter().flat_map(|file| cases(&root(file))) {
         let runs = case.notes("run");
         assert!(!runs.is_empty(), "{}: no run: line", case.function);
         for note in runs {

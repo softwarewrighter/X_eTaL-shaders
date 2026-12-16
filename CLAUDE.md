@@ -487,6 +487,7 @@ just toolchain            # the siblings at their pins into work/, bin/xetal bui
 just toolchain --check    # the pins only
 just test                 # the crates and the libraries
 just warnings             # no compiler or clippy warnings
+just pages                # the live page into pages/; just serve shows it, just publish makes it public
 just eval "EXPR"          # the pinned xetal, every library on XETAL_PATH
 just pin GPU [REF]        # move a pin; commit it alone, after the gate
 agentrail status          # current saga state

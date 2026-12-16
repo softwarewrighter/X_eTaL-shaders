@@ -1,0 +1,87 @@
+## Live: the shaders of the live page. Each gives the color (red, green,
+## blue, from 0 to 1) of the place p at the time t, in seconds; the
+## middle of the picture is 0 0, and its shorter side goes from -1 to 1.
+## Import: "lv:" u_se< "Live"
+
+## Three waves added, and a color for the height: the same cosine, its
+## phase different for red, green and blue.
+## run: p:2 = 0.3 -0.4; t: = 1.5
+l:w_aves := { p t ->
+  x := 1 s_elect p
+  y := 2 s_elect p
+  far := s_qrt '+ r_/ p * p
+  height := (s_in t + 4.0 * x) + (s_in (0.7 * t) + 5.0 * y) + s_in (9.0 * far) - 2.0 * t
+  0.5 + 0.5 * c_os height + 0.0 2.1 4.2
+}
+
+### A lit ball
+
+## A vector of length 1.
+## run: v:3 = 1.0 2.0 2.0
+l:u_nit := { v -> v / 0.0001 m_ax s_qrt '+ r_/ v * v }
+
+## Light from direction l on a surface with normal n and color c, seen
+## from the front: some everywhere, more where it faces the light, and
+## a highlight.
+## run: n:3 = 0.0 0.6 0.8; l:3 = 0.6 0.0 0.8; c:3 = 0.9 0.5 0.2
+l:l_it := { n l c ->
+  half := l:u_nit l + 0.0 0.0 1.0
+  facing := 0.0 m_ax '+ r_/ n * l
+  shine := (0.0 m_ax '+ r_/ n * half) ^ 60.0
+  (c * 0.1 + 0.9 * facing) + 0.6 * shine
+}
+
+## A ball turning about its axis, colored by the cubes it would be cut
+## from: a matrix turns the normal, and each cube is even or odd.
+## run: p:2 = 0.3 -0.4; t: = 1.5
+## run: p:2 = 0.9 0.9; t: = 1.5
+l:b_all := { p t ->
+  q := p / 0.8
+  far := '+ r_/ q * q
+  n := q c_at s_qrt 0.0 m_ax 1.0 - far
+  turn := 3 3 r_eshape (c_os t) c_at 0.0 c_at (s_in t) c_at 0.0 1.0 0.0 c_at (n_eg s_in t) c_at 0.0 c_at c_os t
+  odd := f_loat ('+ r_/ f_loor 3.0 * 0.01 + turn '+ '* i_nner n) m_od 2
+  color := (odd * 0.95 0.35 0.15) + (1.0 - odd) * 0.2 0.45 0.85
+  light := l:u_nit (0.9 * c_os 0.6 * t) c_at 0.7 c_at 0.8
+  far < 1.0 ? (n l:l_it light)_ color
+  0.04 0.05 0.09 + 0.05 * 2 s_elect p
+}
+
+### A floor
+
+## A checkered floor under an evening sky, moving toward us. A place
+## below the horizon is a point on the floor, 1 / depth away.
+## run: p:2 = 0.3 -0.4; t: = 1.5
+## run: p:2 = -0.3 0.7; t: = 1.5
+l:h_orizon := { p t ->
+  x := 1 s_elect p
+  y := 2 s_elect p
+  away := 1.0 / 0.02 m_ax 0.1 - y
+  odd := f_loat ((f_loor 2.0 * x * away) + f_loor 2.0 * t + away) m_od 2
+  near := e_xp -0.12 * away
+  tile := (0.25 + 0.65 * odd) * 1.0 0.9 0.75
+  sky := (0.95 0.55 0.35 * e_xp -1.5 * 0.0 m_ax y - 0.1) + 0.05 0.08 0.2
+  y < 0.1 ? (near * tile) + (1.0 - near) * sky
+  sky
+}
+
+## Rings of light around two moving centers, where they meet a pattern.
+## run: p:2 = 0.3 -0.4; t: = 1.5
+l:r_ings := { p t ->
+  f_rom := { c -> s_qrt '+ r_/ (p - c) * p - c }
+  path := 0.5 * (c_os 0.5 * t) c_at s_in 0.8 * t
+  one := s_in (24.0 * f_rom path) - 3.0 * t
+  two := s_in (24.0 * f_rom n_eg path) - 3.0 * t
+  bright := (0.5 + 0.25 * one + two) ^ 2.0
+  bright * 0.3 0.8 1.0
+}
+
+## The plainest lit surface: a wave of height, its slope the normal, and
+## a light that goes around.
+## run: p:2 = 0.3 -0.4; t: = 1.5
+l:l_ight := { p t ->
+  slope := 0.6 * c_os (6.0 * p) + 0.0 1.0
+  n := l:u_nit (n_eg slope) c_at 1.0
+  light := l:u_nit (c_os t) c_at (s_in t) c_at 0.6
+  (n l:l_it light)_ 0.85 0.65 0.3
+}

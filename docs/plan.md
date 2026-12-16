@@ -243,12 +243,12 @@ xetal-shader bench FILE
 ## Layout
 
 ```
-crates/        shader-lower shader-profile wgsl-text shader-wgsl shader-module shader-interface shader-cli
+crates/        shader-lower shader-profile wgsl-text shader-wgsl shader-live shader-module shader-interface shader-cli
                shader-gpu (the test harness), later shader-studio
                (planned names, settled per step; split as sw-checklist asks)
 libs/Shader/   src/ (Shader.xtlm, Shader.xtl) tests/ demos/ docs/
 interfaces/    flat-v1.xtln ...
-examples/      one directory a shader: the .xtl, its artifacts, its picture
+examples/      live/ (the live page's shaders); one directory a shader: the .xtl, its artifacts, its picture
 tests/         profile/ compile-fail/ equivalence/ golden/
 sagas/         the sagas not yet started: plan.md and steps/ each
 scripts/       bash: toolchain, pins, gate, start-saga
@@ -364,6 +364,11 @@ metal), evolving-game (water, weather, terrain), X_eTaL-games.
 Algebraic simplification, variants searched on CPU servers, inverse
 rendering, differentiable and evolved shaders. Each needs its own
 question and measure before it is a saga.
+
+**The live demo came early** (2026-12-16, at the user's request, step 4
+of Saga 1): `examples/live` drawn by `web/index.html`, precompiled, with
+entry points written by hand in `crates/shader-live`. Saga 5 replaces
+its page, and step interface its entry points.
 
 ## Traps already seen
 

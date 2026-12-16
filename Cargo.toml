@@ -2,7 +2,7 @@
 resolver = "3"
 # the pinned clones keep their own workspaces
 exclude = ["work"]
-members = ["crates/shader-lower", "crates/shader-profile", "crates/shader-wgsl", "crates/wgsl-text"]
+members = ["crates/shader-live", "crates/shader-lower", "crates/shader-profile", "crates/shader-wgsl", "crates/wgsl-text"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +15,7 @@ publish = false
 [workspace.dependencies]
 shader-lower = { path = "crates/shader-lower" }
 shader-profile = { path = "crates/shader-profile" }
+shader-wgsl = { path = "crates/shader-wgsl" }
 wgsl-text = { path = "crates/wgsl-text" }
 # X_eTaL-gpu at GPU_COMMIT. Its crates reach X_eTaL's as
 # work/gpu/work/xetal: an X_eTaL crate used here must be named by that
@@ -23,3 +24,4 @@ xetal-gpu-lower = { path = "work/gpu/components/lower" }
 xetal-gpu-xir = { path = "work/gpu/components/xir" }
 # the version X_eTaL-graphics uses
 naga = "30.0.2"
+serde_json = "1"

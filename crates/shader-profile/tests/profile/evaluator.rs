@@ -18,7 +18,8 @@ pub fn numbers(case: &Case, arguments: &[(Param, &str)]) -> Vec<f64> {
     let call = match args.as_slice() {
         [x] => format!("{function} {x}"),
         [x, y] => format!("{x} {function} {y}"),
-        _ => panic!("{function}: one or two arguments here"),
+        [x, y, z] => format!("({x} {function} {y})_ {z}"),
+        _ => panic!("{function}: one to three arguments here"),
     };
     let file = case.file.canonicalize().expect("the library");
     let program = format!("\"f:\" u_se< \"{}\"\n{call}", file.display());

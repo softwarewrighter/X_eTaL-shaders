@@ -1,0 +1,18 @@
+[package]
+name = "shader-live"
+description = "The live page: the shaders of examples/live compiled into web/index.html"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+shader-lower.workspace = true
+shader-profile.workspace = true
+shader-wgsl.workspace = true
+
+[dev-dependencies]
+naga = { workspace = true, features = ["wgsl-in"] }

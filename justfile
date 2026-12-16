@@ -75,3 +75,15 @@ bless-lib name:
 # Run every library's ## >> doc examples (or the named ones)
 doc-test *names:
     scripts/doc-test.sh "$@"
+
+# Build the live page into pages/
+pages:
+    scripts/build-pages.sh
+
+# Serve the built live page on this machine: http://localhost:8137/
+serve port="8137":
+    scripts/serve-pages.sh "$1"
+
+# Publish the live page to GitHub Pages (public; from a clean commit)
+publish:
+    scripts/publish-pages.sh
