@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+# the pinned clones keep their own workspaces
+exclude = ["work"]
+members = ["crates/shader-lower"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Michael A Wright"]
+repository = "https://github.com/softwarewrighter/X_eTaL-shaders"
+publish = false
+
+[workspace.dependencies]
+# X_eTaL-gpu at GPU_COMMIT. Its crates reach X_eTaL's as
+# work/gpu/work/xetal: an X_eTaL crate used here must be named by that
+# path too, or Cargo takes it for a second package.
+xetal-gpu-lower = { path = "work/gpu/components/lower" }
+xetal-gpu-xir = { path = "work/gpu/components/xir" }

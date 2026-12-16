@@ -1,0 +1,8 @@
+# The Rust this repository is built and checked with, the same as
+# X_eTaL-graphics. rustup reads it in every directory below this one.
+# Move it in its own commit, after just gate passes.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

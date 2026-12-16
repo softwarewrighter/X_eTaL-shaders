@@ -1,0 +1,86 @@
+## Probes: shader-shaped functions, for the lowering's tests.
+## Import: "pr:" u_se< "Probes"
+## docs/plan.md, "What was measured", says what becomes of each.
+
+"v:" u_se< "Vector3"
+
+### Accepted
+
+## Diffuse light: normal n, light direction l, color c, ambient a.
+l:l_ambert := { n l c a -> c * a + (1.0 - a) * 0.0 m_ax '+ r_/ n * l }
+
+## Three arguments.
+l:t_int := { n l c -> c * 0.0 m_ax '+ r_/ n * l }
+
+## A unit vector.
+l:u_nit := { n -> n / s_qrt '+ r_/ n * n }
+
+## A color from a place (uv) and a time.
+l:g_radient := { uv t ->
+  (1 s_elect uv) c_at (2 s_elect uv) c_at (0.5 + 0.5 * s_in t) c_at 1.0
+}
+
+## 0 or 1: a checkerboard of eighths.
+l:c_hecker := { uv -> 2 m_od '+ r_/ f_loor uv * 8.0 }
+
+l:s_aturate := { x -> 0.0 m_ax 1.0 m_in x }
+l:s_wizzle := { c -> 3 2 1 s_elect c }
+l:f_ifth := { x -> x ^ 5.0 }
+
+## A matrix (rows first) applied to a point.
+l:p_lace := { m p -> m '+ '* i_nner p c_at 1.0 }
+
+## A branch decided at run time.
+l:p_ick := { s a b ->
+  s > 0.5 ? a
+  b
+}
+
+## How far along d from o the unit sphere is: 32 steps.
+l:m_arch := { o d ->
+  s_tep := { t -> t + (s_qrt '+ r_/ (o + d * t) * o + d * t) - 1.0 }
+  32 's_tep p_ower 0.0
+}
+
+## The GGX BRDF of X_eTaL-graphics' lib/shade.wgsl; s is metallic,
+## roughness, alpha and 0 for a plain surface.
+l:b_rdf := { base n l v s ->
+  d_ot := { a b -> '+ r_/ a * b }
+  nl := 0.0 m_ax n d_ot l
+  h := (l + v) / s_qrt '+ r_/ (l + v) * l + v
+  metallic := 1 s_elect s
+  rough := 0.04 m_ax 2 s_elect s
+  nv := 0.0001 m_ax n d_ot v
+  f0 := (0.04 * 1.0 - metallic) + base * metallic
+  fresnel := f0 + (1.0 - f0) * (1.0 - 0.0 m_ax v d_ot h) ^ 5.0
+  a2 := rough ^ 4.0
+  nh := 0.0 m_ax n d_ot h
+  d := 1.0 + nh * nh * a2 - 1.0
+  k := ((rough + 1.0) * rough + 1.0) / 8.0
+  g := (nl / k + nl * 1.0 - k) * nv / k + nv * 1.0 - k
+  spec := (a2 / 3.14159265 * d * d) * fresnel * g / 0.0001 + 4.0 * nl * nv
+  diffuse := (1.0 - fresnel) * (1.0 - metallic) * base
+  (4 s_elect s) = 0.0 ? base * nl
+  nl * diffuse + 3.14159265 * spec
+}
+
+## One component of a tuple result.
+l:f_irstOf := { p c ->
+  (a, b) := p l:b_oth c
+  a
+}
+
+## X_eTaL-libraries' dot product, with its run-time guards.
+l:g_uarded := { a b -> (1 3 r_eshape a) v:d_ot 1 3 r_eshape b }
+
+## No f32 holds the number; the lowering does not mind.
+l:h_uge := { x -> x * 1e300 }
+
+### Refused
+
+l:b_oth := { p c -> ((p c_at 0.0 1.0), c) }
+l:a_rc := { x -> a_tan x }
+l:t_anH := { x -> t_anh x }
+l:e_rrF := { x -> e_rf x }
+l:c_eil := { x -> c_eiling x }
+l:w_hich := { x -> w_here x > 0.5 }

@@ -51,7 +51,7 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Planned; nothing built yet.** The plan is
+**Just started: no shader comes out yet.** The plan is
 [`docs/plan.md`](docs/plan.md). Trials behind it showed that
 X_eTaL-gpu's translator already accepts the functions a shader needs
 (diffuse light, a physically based material, a ray march), and what it
@@ -59,7 +59,7 @@ does not.
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| proof | one function compiled, drawn, and matched with a hand-written shader | next |
+| proof | one function compiled, drawn, and matched with a hand-written shader | started: a function of any library file is translated for given argument shapes |
 | dsl | the macro library, uniforms, vertex stages, branches and loops | planned |
 | witness | GPU results compared with the evaluator's; Metal, Vulkan, Direct3D, OpenGL | planned |
 | surface | lighting, a CRT display and moving instances in X_eTaL-graphics | planned |
@@ -68,12 +68,21 @@ does not.
 
 ## Build
 
-Requirements (planned with the first step): git, bash,
-[Rust](https://rustup.rs/), [`just`](https://github.com/casey/just),
-[`reg-rs`](https://github.com/softwarewrighter/reg-rs),
-`sw-checklist` and `sw-markdown-checker`. X_eTaL and the sibling
-repositories are fetched at pinned commits into `work/`. A GPU is
-needed only to draw; the rest runs without one.
+Requirements: git, bash, [Rust](https://rustup.rs/) (the version in
+`rust-toolchain.toml`), [`just`](https://github.com/casey/just),
+[`reg-rs`](https://github.com/softwarewrighter/reg-rs), `sw-checklist`
+and `sw-markdown-checker`. No GPU is needed.
+
+```bash
+git clone https://github.com/softwarewrighter/X_eTaL-shaders
+cd X_eTaL-shaders
+just toolchain     # X_eTaL and its sibling repositories at pinned commits, into work/
+just test          # the crates and libraries
+just gate          # every check
+```
+
+The crates build only after `just toolchain`: they use X_eTaL-gpu's and
+X_eTaL's own crates from `work/`. `just` alone lists the recipes.
 
 ## Links
 

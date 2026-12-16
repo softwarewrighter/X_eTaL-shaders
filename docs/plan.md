@@ -171,7 +171,8 @@ on), `GPU_COMMIT` (9766314), `GRAPHICS_COMMIT` (e6f6702, for its
 shaders as references) and `LIBRARIES_COMMIT` (71a1b81). The
 lowering's manifest expects X_eTaL at `work/xetal` inside its own
 repository, so the toolchain script makes one X_eTaL clone and links
-it there. A pin moves at a saga's start or when an ask lands, in its
+it there; an X_eTaL crate used here directly must be named by that same
+path, or Cargo takes it for a second package. A pin moves at a saga's start or when an ask lands, in its
 own commit, after the gate.
 
 **S13. Three witnesses.** For every compiled function: the evaluator
@@ -382,3 +383,9 @@ question and measure before it is a saga.
 - **Branch bodies are text inside XIR.** Predicated operations and
   region bodies are nested programs; the emitter must walk them, not
   only the top level.
+- **The caller's directory decides what a program finds.** The lowering
+  reads its text as if it lay in the current directory, so a file's own
+  neighbors are found only when the file is imported by its full path,
+  ending in `.xtl` (`shader-lower` does). That gives its `l:` exports,
+  not the `u:` functions of a program, and not a `.xtlm` beside it (ask
+  GP8; it matters from Saga 2 step 3).

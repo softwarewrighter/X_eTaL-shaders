@@ -1,0 +1,5 @@
+# Tests find X_eTaL-libraries at the pin: work/path is made by
+# scripts/toolchain.sh. (Programs started outside cargo use the
+# XETAL_PATH they are given.)
+[env]
+XETAL_PATH = { value = "work/path", relative = true, force = true }

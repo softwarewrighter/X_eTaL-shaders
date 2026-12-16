@@ -480,12 +480,15 @@ Every Cargo workspace the change touches must build with no warnings
 
 ## Useful Commands
 
-Once Saga 1 step 1 has made them:
-
 ```bash
 just                      # list the recipes
-just gate                 # the gate
-just toolchain            # fetch and build the pinned repositories
+just gate                 # the gate (no GPU needed)
+just toolchain            # the siblings at their pins into work/, bin/xetal built; first, in a fresh clone
+just toolchain --check    # the pins only
+just test                 # the crates and the libraries
+just warnings             # no compiler or clippy warnings
+just eval "EXPR"          # the pinned xetal, every library on XETAL_PATH
+just pin GPU [REF]        # move a pin; commit it alone, after the gate
 agentrail status          # current saga state
 agentrail next            # current step + context
 agentrail plan            # the saga plan
