@@ -12,6 +12,7 @@ bookkeeping (step complete, saga archive).
 
 ## 2026-12-16
 
+- 15:43 `chore` Saga 1 step 3 (wgsl) complete; a step for a live demo inserted after it.
 - 15:41 `feat` WGSL comes out (Saga 1 step 3): crates/shader-wgsl writes a program of the profile as one readable function, with crates/wgsl-text for names, types and expressions. 46 functions recorded in tests/golden, each validated by Naga; loops are refused by name until Saga 2. The profile now turns a check known to pass into the constant it is, and the emitter refuses any other.
 
 ## 2026-12-15
