@@ -1,0 +1,3 @@
+## params: x:
+## says: %rs: an array of 2500 items (its shape is [50 50]): a shader's hold at most 2047
+l:m_any := { x -> 50 50 r_eshape x }

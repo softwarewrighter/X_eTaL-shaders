@@ -1,0 +1,3 @@
+## params: x:3
+## says: %addr: reduce add of an empty array has no value
+l:e_mptySum := { x -> '+ r_/ 0 t_ake x }

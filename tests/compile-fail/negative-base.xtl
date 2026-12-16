@@ -1,0 +1,3 @@
+## params: x:
+## says: %pow: `^` of a negative number needs a whole exponent, known while compiling
+l:p_ower2 := { x -> -2.0 ^ x }

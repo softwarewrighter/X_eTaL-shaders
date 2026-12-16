@@ -15,6 +15,7 @@ calling `lower_function` at X_eTaL-gpu 9766314.
 | GP6 | not yet taken | feature | source lines from `lower_function`: every value it makes is recorded as "the accelerated function", and a refusal has no line | the source map and errors (Saga 1 step 5, Saga 2 step 7) | the function's name only, until then |
 | GP7 | not yet taken (supports X_eTaL-extensions' E12) | feature | a WGSL compute backend for XIR, on a wgpu device the caller gives | Saga 7 | none needed before it |
 | GP8 | not yet taken | feature | `lower_function` told which file its text is from (and which libraries to search), as `xetal_program::load_with` is. Today it loads under the name `gp:a_ccel<`, so imports are looked for in the current directory and on `XETAL_PATH` only | a shader that is a program with neighbors and macros (Saga 2 step 3) | a library file imported by its full path |
+| GP9 | not yet taken | bug | an Int known from a shape does not mix with a Float: `{ x -> x * t_ally x }` on Floats lowers (the Int becomes a Float constant), where the evaluator says `type-mismatch` | the evaluator is our specification, and here the compiler accepts what it refuses; the profile cannot see it, as the program holds only the Float | documented as an exception in docs/shader-profile.md; the CLI can run the evaluator beside it (Saga 3) |
 
 ## Offers
 

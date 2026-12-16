@@ -328,6 +328,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "shader-profile"
+version = "0.1.0"
+dependencies = [
+ "shader-lower",
+ "xetal-gpu-xir",
+]
+
+[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

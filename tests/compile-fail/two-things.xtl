@@ -1,0 +1,4 @@
+## params: x:3
+## says: %div: division by zero: the divisor is 0
+## says: %r_2: the number 1e300 is too large for a shader's f32 (at most 3.4028235e38)
+l:s_cale := { x -> (x * 1e300) + x / 0.0 }

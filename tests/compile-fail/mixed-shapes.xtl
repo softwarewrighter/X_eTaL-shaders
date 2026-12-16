@@ -1,0 +1,3 @@
+## params: a:3 b:4
+## says: %add: map add: shapes differ, [3] and [4] (only a single value extends)
+l:s_um := { a b -> a + b }

@@ -243,13 +243,13 @@ xetal-shader bench FILE
 ## Layout
 
 ```
-crates/        shader-lower shader-module shader-wgsl shader-interface shader-cli
+crates/        shader-lower shader-profile shader-module shader-wgsl shader-interface shader-cli
                shader-gpu (the test harness), later shader-studio
                (planned names, settled per step; split as sw-checklist asks)
 libs/Shader/   src/ (Shader.xtlm, Shader.xtl) tests/ demos/ docs/
 interfaces/    flat-v1.xtln ...
 examples/      one directory a shader: the .xtl, its artifacts, its picture
-tests/         compile-fail/ equivalence/ golden/
+tests/         profile/ compile-fail/ equivalence/ golden/
 sagas/         the sagas not yet started: plan.md and steps/ each
 scripts/       bash: toolchain, pins, gate, start-saga
 docs/          plan.md shader-profile.md *-asks.md research.pdf research.txt

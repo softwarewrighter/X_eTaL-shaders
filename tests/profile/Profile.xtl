@@ -1,0 +1,137 @@
+## Profile: what a shader may contain, one function a line of
+## docs/shader-profile.md. Each `run:` gives arguments; the tests
+## compare the function in f32 with the evaluator.
+## Import: "p:" u_se< "Profile"
+
+### Arithmetic
+
+## run: x:3 = 1.0 -2.0 3.5; y: = 4.0
+l:a_rithmetic := { x y -> (x + y) * (x - y) / 2.0 }
+
+## run: x:3 = 1.0 -2.0 3.5; y:3 = 0.5 0.5 9.0
+l:e_xtremes := { x y -> (x m_ax y) - n_eg x m_in a_bs y }
+
+## run: x:3 = 0.5 1.0 2.0
+l:e_lementary := { x -> (e_xp x) + (l_og x) + (s_qrt x) + (s_in x) * c_os x }
+
+## run: x:3 = 0.5 1.0 2.0
+l:c_omparisons := { x -> (x < 1.0) | (x >= 2.0) & x != 3.0 }
+
+## run: b:bool = 1; x: = 3.0
+## run: b:bool = 0; x: = 3.0
+l:b_oolean := { b x -> (n_ot b) ? n_eg x
+  x
+}
+
+### Arrays
+
+## run: x:2 = 1.0 2.0; y: = 3.0
+l:j_oined := { x y -> x c_at y c_at 1.0 }
+
+## run: x:4 = 1.0 2.0 3.0 4.0
+l:p_arts := { x -> (2 t_ake x) * 2 d_rop x }
+
+## run: m:2x3 = 1.0 2.0 3.0 4.0 5.0 6.0
+l:r_eshaped := { m -> 3 2 r_eshape r_avel m }
+
+## run: m:2x3 = 1.0 2.0 3.0 4.0 5.0 6.0
+l:t_ransposed := { m -> o_\ m }
+
+## run: x:3 = 1.0 2.0 3.0
+l:r_otated := { x -> 1 o_- x }
+
+## run: a:2 = 1.0 2.0; b:3 = 3.0 4.0 5.0
+l:t_abled := { a b -> a '* t_able b }
+
+## run: m:2x3 = 1.0 2.0 3.0 4.0 5.0 6.0
+l:a_long := { m -> ('+ r_/ m) c_at 'm_ax r_/_2 m }
+
+## run: x:3 = 1.0 2.0 3.0
+l:s_hapes := { x -> x * f_loat t_ally x }
+
+### Control
+
+## run: x: = 0.75
+## run: x: = -4.0
+l:b_ranch := { x -> x > 0.0 ? s_qrt x
+  0.0
+}
+
+## run: x: = 1.0
+l:l_oop := { x -> 8 '{ t -> 0.5 * t + 2.0 / t } p_ower x }
+
+## run: x:3 = 1.0 2.0 3.0
+l:e_achItem := { x -> '{ y -> y * y + 1.0 } e_ach x }
+
+### Numbers
+
+## run: x: = 0.1
+l:r_ounds := { x -> x + 0.1 }
+
+## run: i:int = 7
+l:i_nts := { i -> 3 + i * 2 }
+
+## run: i:int = 7
+l:w_iden := { i -> 0.5 * f_loat i }
+
+## run: x:4 = 2.5 -2.5 2.0 -0.5
+l:f_loored := { x -> f_loor x }
+
+## run: x:4 = 2.5 -2.5 2.0 -0.5
+l:c_eilingOf := { x -> n_eg f_loor n_eg x }
+
+## run: i:int = -7
+## run: i:int = 7
+l:f_looredDivision := { i -> (i d_iv 2) + 100 * i m_od 3 }
+
+## run: i:int = 7
+## run: i:int = -7
+l:n_egativeDivisor := { i -> (i d_iv -2) + 100 * i m_od -3 }
+
+### Positions and matrices
+
+## run: x:3 = 5.0 6.0 7.0
+l:f_irstIsOne := { x -> 1 s_elect x }
+
+## run: m:2x3 = 1.0 2.0 3.0 4.0 5.0 6.0
+l:r_owIsFirst := { m -> 2 s_elect m }
+
+## run: m:2x2 = 1.0 2.0 3.0 4.0; p:2 = 10.0 1.0
+l:m_atrixPoint := { m p -> m '+ '* i_nner p }
+
+## run: p:2 = 10.0 1.0; m:2x2 = 1.0 2.0 3.0 4.0
+l:p_ointMatrix := { p m -> p '+ '* i_nner m }
+
+## run: a:2x2 = 1.0 2.0 3.0 4.0; b:2x2 = 0.0 1.0 1.0 1.0
+l:m_atrixMatrix := { a b -> a '+ '* i_nner b }
+
+## run: x:3 = 5.0 6.0 7.0; i: = 2.5
+l:r_unTimePosition := { x i -> (f_loor i) s_elect x }
+
+### Folds, powers and the edges
+
+## run: x:4 = 0.1 0.2 0.3 1e7
+l:f_old := { x -> '+ r_/ x }
+
+## run: x:3 = -2.0 0.0 3.0
+l:w_holePower := { x -> x ^ 3.0 }
+
+## run: x:3 = 0.25 1.0 3.0; y: = 1.5
+l:r_ealPower := { x y -> x ^ y }
+
+## run: x:3 = 1.0 2.0 4.0
+l:r_eciprocal := { x -> 1.0 / x }
+
+## run: x: = 3.0
+l:g_rows := { x -> e_xp x * 2.0 }
+
+## run: n:3 = 0.0 3.0 4.0
+l:s_afeUnit := { n -> n / 0.0001 m_ax s_qrt '+ r_/ n * n }
+
+## A check whose answer is known while compiling.
+## run: x: = 3.0
+l:k_nownCheck := { x ->
+  far := 10.0
+  far < 1.0 ? []P_ANIC "the far plane is behind the near one"
+  x / far
+}

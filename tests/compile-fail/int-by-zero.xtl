@@ -1,0 +1,3 @@
+## params: i:int
+## says: %mod: division by zero: the divisor is 0
+l:r_emainder := { i -> i m_od 0 }

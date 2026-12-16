@@ -1,0 +1,6 @@
+## params: x:
+## says: %local2: division by zero: the divisor is 0
+l:s_hrink := { x ->
+  none := 0.0
+  4 '{ t -> t / none } p_ower x
+}

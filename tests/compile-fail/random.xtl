@@ -1,0 +1,3 @@
+## params: x:
+## says: `r_oll!` is outside the subset the device runs
+l:n_oise := { x -> x * r_oll! 6 }

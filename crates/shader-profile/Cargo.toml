@@ -1,0 +1,15 @@
+[package]
+name = "shader-profile"
+description = "The shader profile of X_eTaL: what a lowered function may hold, and its numbers as f32 and i32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+xetal-gpu-xir.workspace = true
+
+[dev-dependencies]
+shader-lower.workspace = true

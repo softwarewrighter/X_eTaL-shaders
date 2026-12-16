@@ -1,0 +1,3 @@
+## params: x:
+## says: %log: a constant computed here is infinite in a shader's f32
+l:l_ogZero := { x -> x + l_og 0.0 }

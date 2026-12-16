@@ -1,0 +1,3 @@
+## params: x:3
+## says: `s_ort` is outside the subset the device runs
+l:i_nOrder := { x -> s_ort x }

@@ -1,0 +1,3 @@
+## params: x:
+## says: the function gives a tuple, which the device cannot return
+l:b_oth := { x -> (x, 1.0) }

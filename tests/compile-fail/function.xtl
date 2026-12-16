@@ -1,0 +1,3 @@
+## params: x:
+## says: the function gives a function, which the device cannot return
+l:a_dder := { x y -> x + y }

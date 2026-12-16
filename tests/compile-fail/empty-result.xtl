@@ -1,0 +1,3 @@
+## params: x:3
+## says: %take: an empty array (its shape is [0]): a shader has none
+l:n_othing := { x -> 0 t_ake x }

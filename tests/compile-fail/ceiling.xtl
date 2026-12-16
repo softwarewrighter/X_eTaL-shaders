@@ -1,0 +1,3 @@
+## params: x:
+## says: `c_eiling` is outside the subset the device runs
+l:u_p := { x -> c_eiling x }

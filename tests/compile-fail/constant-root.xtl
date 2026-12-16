@@ -1,0 +1,3 @@
+## params: x:
+## says: %sqrt: a constant computed here is not a number
+l:r_oot := { x -> x * s_qrt -1.0 }

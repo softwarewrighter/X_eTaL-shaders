@@ -1,0 +1,4 @@
+## params: a:3 b:3
+## says: %guard: may stop with "Vector3 requires finite numbers and finite results", and a shader cannot stop
+"v:" u_se< "Vector3"
+l:d_ots := { a b -> (1 3 r_eshape a) v:d_ot 1 3 r_eshape b }

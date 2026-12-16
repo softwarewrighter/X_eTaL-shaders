@@ -1,0 +1,3 @@
+## params: x:
+## says: %exp: a constant computed here is infinite in a shader's f32
+l:h_uge := { x -> x * e_xp 100.0 }

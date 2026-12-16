@@ -1,0 +1,7 @@
+## params: x:
+## says: %guard: always stops with "the far plane is behind the near one"
+l:n_ever := { x ->
+  far := 0.5
+  far < 1.0 ? []P_ANIC "the far plane is behind the near one"
+  x / far
+}

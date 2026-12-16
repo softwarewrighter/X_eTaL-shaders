@@ -1,0 +1,3 @@
+## params: x:
+## says: `a_tan` is outside the subset the device runs
+l:a_ngle := { x -> a_tan x }

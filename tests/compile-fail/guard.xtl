@@ -1,0 +1,6 @@
+## params: x:
+## says: %guard: may stop with "a distance is at least 0", and a shader cannot stop
+l:c_hecked := { x ->
+  x < 0.0 ? []P_ANIC "a distance is at least 0"
+  s_qrt x
+}

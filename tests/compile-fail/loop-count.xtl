@@ -1,0 +1,3 @@
+## params: x: n:int
+## says: %region: `p_ower` needs a count known while compiling; this one is known only when the shader runs
+l:t_imes := { x n -> n '{ t -> t * 2.0 } p_ower x }

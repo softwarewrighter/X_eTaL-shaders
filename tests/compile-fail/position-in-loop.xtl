@@ -1,0 +1,3 @@
+## params: x:3
+## says: %sel: lookup: index 4 is outside 1..3
+l:d_rift := { x -> 4 '{ t -> t + 4 s_elect t } p_ower x }
