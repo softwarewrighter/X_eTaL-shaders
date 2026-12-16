@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X_eTaL shaders, live</title>
+<link rel="icon" href="xetal-logo-violet.png">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0b0c10; color: #e8eaf0; font: 15px/1.45 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 18px; flex-wrap: wrap; }
+  header img { height: 34px; }
+  header h1 { font-size: 20px; margin: 0; font-weight: 600; }
+  header .what { color: #a0a4ab; }
+  button { font: inherit; margin-right: 6px; padding: 5px 14px; border-radius: 6px; border: 1px solid #56607a; background: #1a1f2e; color: #e8eaf0; cursor: pointer; }
+  button.on { background: #e8eaf0; color: #10131c; }
+  main { flex: 1; padding: 0 18px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  #picture { grid-column: 1 / -1; }
+  #view, #still { width: 100%; height: 52vh; min-height: 240px; border-radius: 10px; background: #050507; display: block; object-fit: contain; }
+  #still[hidden], #view[hidden] { display: none; }
+  h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+  pre { margin: 0; padding: 12px 14px; border-radius: 10px; background: #12141c; overflow: auto; font: 13px/1.5 "JuliaMono", "DejaVu Sans Mono", Menlo, ui-monospace, monospace; }
+  #err { grid-column: 1 / -1; color: #ff9a9a; white-space: pre-wrap; }
+  #err:empty { display: none; }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 0; padding: 10px 18px 14px; color: #a0a4ab; font-size: 14px; border-top: 1px solid #30333a; margin-top: 14px; }
+  footer a { color: #8fb0ff; }
+  footer .sep { margin: 0 8px; }
+  @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <img src="xetal-logo-violet.png" alt="X_eTaL: X underlined, a raised e, T, a raised a, L">
+  <h1>X_eTaL shaders, live</h1>
+  <span class="what">each picture is an X_eTaL function of a place and a time, compiled to WGSL and drawn through WebGPU</span>
+  <nav id="shaders"></nav>
+  <button id="pause">Pause</button>
+</header>
+<main>
+  <div id="err" role="status"></div>
+  <div id="picture"><canvas id="view"></canvas><img id="still" src="ball.png" alt="A lit ball with a checkered pattern, drawn by the first shader" hidden></div>
+  <section><h2>X_eTaL</h2><pre id="xetal" tabindex="0"></pre></section>
+  <section><h2>The WGSL the compiler wrote</h2><pre id="wgsl" tabindex="0"></pre></section>
+</main>
+<footer>
+  <span>Copyright (c) 2026 Michael A Wright</span><span class="sep">&middot;</span>
+  <span>MIT License</span><span class="sep">&middot;</span>
+  <a href="https://github.com/softwarewrighter/X_eTaL-shaders" target="_blank">Repository</a><span class="sep">&middot;</span>
+  <a href="https://softwarewrighter.github.io/X_eTaL/" target="_blank">X_eTaL live</a><span class="sep">&middot;</span>
+  <a href="https://softwarewrighter.github.io/X_eTaL-extensions/" target="_blank">X_eTaL extensions demos</a><span class="sep">&middot;</span>
+  <span id="build" title="Built on this host, from this commit, at this time">Build (max bdb9b75 2026-12-16T15:53:53-0800)</span>
+</footer>
+<script type="module">
+const demos = [{"module":"fn ball(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let div = p / 0.8;\n    let addr = dot(div, div);\n    let cat = vec3\u003cf32>(div, sqrt(max(0.0, 1.0 - addr)));\n    let cos_ = cos(t);\n    let sin_ = sin(t);\n    let rs = mat3x3\u003cf32>(cos_, 0.0, -sin_, 0.0, 1.0, 0.0, sin_, 0.0, cos_);\n    let fl = vec3\u003ci32>(floor(3.0 * (0.01 + rs * cat)));\n    let f = f32(floor_mod(fl.x + (fl.y + fl.z), 2));\n    let add_2 = f * vec3\u003cf32>(0.95, 0.35, 0.15) + (1.0 - f) * vec3\u003cf32>(0.2, 0.45, 0.85);\n    let cat_8 = vec3\u003cf32>(0.9 * cos(0.6 * t), 0.7, 0.8);\n    let div_2 = cat_8 / max(0.0001, sqrt(dot(cat_8, cat_8)));\n    let add_3 = div_2 + vec3\u003cf32>(0.0, 0.0, 1.0);\n    let div_3 = add_3 / max(0.0001, sqrt(dot(add_3, add_3)));\n    let mul_13 = add_2 * (0.1 + 0.9 * max(0.0, dot(cat, div_2)));\n    let add_5 = mul_13 + 0.6 * pow60(max(0.0, dot(cat, div_3)));\n    return select(vec3\u003cf32>(0.04, 0.05, 0.09) + 0.05 * p.y, add_5, addr \u003c 1.0);\n}\n\nfn floor_mod(a: i32, b: i32) -> i32 {\n    let r = a % b;\n    return select(r, r + b, r != 0 && ((r \u003c 0) != (b \u003c 0)));\n}\n\nfn pow60(x: f32) -> f32 {\n    let x2 = x * x;\n    let x4 = x2 * x2;\n    let x8 = x4 * x4;\n    let x16 = x8 * x8;\n    let x32 = x16 * x16;\n    return x32 * x16 * x8 * x4;\n}\n\nstruct View {\n    size: vec2\u003cf32>,\n    time: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform> the_view: View;\n\n@vertex\nfn vertex_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4\u003cf32> {\n    let corner = vec2\u003cf32>(f32((i \u003c\u003c 1u) & 2u), f32(i & 2u));\n    return vec4\u003cf32>(corner * 2.0 - 1.0, 0.0, 1.0);\n}\n\n@fragment\nfn fragment_main(@builtin(position) at: vec4\u003cf32>) -> @location(0) vec4\u003cf32> {\n    let size = the_view.size;\n    let p = (2.0 * at.xy - size) / min(size.x, size.y) * vec2\u003cf32>(1.0, -1.0);\n    return vec4\u003cf32>(ball(p, the_view.time), 1.0);\n}\n","name":"ball","wgsl":"fn ball(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let div = p / 0.8;\n    let addr = dot(div, div);\n    let cat = vec3\u003cf32>(div, sqrt(max(0.0, 1.0 - addr)));\n    let cos_ = cos(t);\n    let sin_ = sin(t);\n    let rs = mat3x3\u003cf32>(cos_, 0.0, -sin_, 0.0, 1.0, 0.0, sin_, 0.0, cos_);\n    let fl = vec3\u003ci32>(floor(3.0 * (0.01 + rs * cat)));\n    let f = f32(floor_mod(fl.x + (fl.y + fl.z), 2));\n    let add_2 = f * vec3\u003cf32>(0.95, 0.35, 0.15) + (1.0 - f) * vec3\u003cf32>(0.2, 0.45, 0.85);\n    let cat_8 = vec3\u003cf32>(0.9 * cos(0.6 * t), 0.7, 0.8);\n    let div_2 = cat_8 / max(0.0001, sqrt(dot(cat_8, cat_8)));\n    let add_3 = div_2 + vec3\u003cf32>(0.0, 0.0, 1.0);\n    let div_3 = add_3 / max(0.0001, sqrt(dot(add_3, add_3)));\n    let mul_13 = add_2 * (0.1 + 0.9 * max(0.0, dot(cat, div_2)));\n    let add_5 = mul_13 + 0.6 * pow60(max(0.0, dot(cat, div_3)));\n    return select(vec3\u003cf32>(0.04, 0.05, 0.09) + 0.05 * p.y, add_5, addr \u003c 1.0);\n}\n\nfn floor_mod(a: i32, b: i32) -> i32 {\n    let r = a % b;\n    return select(r, r + b, r != 0 && ((r \u003c 0) != (b \u003c 0)));\n}\n\nfn pow60(x: f32) -> f32 {\n    let x2 = x * x;\n    let x4 = x2 * x2;\n    let x8 = x4 * x4;\n    let x16 = x8 * x8;\n    let x32 = x16 * x16;\n    return x32 * x16 * x8 * x4;\n}\n","xetal":"## A ball turning about its axis, colored by the cubes it would be cut\n## from: a matrix turns the normal, and each cube is even or odd.\nl:b_all := { p t ->\n  q := p / 0.8\n  far := '+ r_/ q * q\n  n := q c_at s_qrt 0.0 m_ax 1.0 - far\n  turn := 3 3 r_eshape (c_os t) c_at 0.0 c_at (s_in t) c_at 0.0 1.0 0.0 c_at (n_eg s_in t) c_at 0.0 c_at c_os t\n  odd := f_loat ('+ r_/ f_loor 3.0 * 0.01 + turn '+ '* i_nner n) m_od 2\n  color := (odd * 0.95 0.35 0.15) + (1.0 - odd) * 0.2 0.45 0.85\n  light := l:u_nit (0.9 * c_os 0.6 * t) c_at 0.7 c_at 0.8\n  far \u003c 1.0 ? (n l:l_it light)_ color\n  0.04 0.05 0.09 + 0.05 * 2 s_elect p\n}\n\n## A vector of length 1.\nl:u_nit := { v -> v / 0.0001 m_ax s_qrt '+ r_/ v * v }\n\n## Light from direction l on a surface with normal n and color c, seen\n## from the front: some everywhere, more where it faces the light, and\n## a highlight.\nl:l_it := { n l c ->\n  half := l:u_nit l + 0.0 0.0 1.0\n  facing := 0.0 m_ax '+ r_/ n * l\n  shine := (0.0 m_ax '+ r_/ n * half) ^ 60.0\n  (c * 0.1 + 0.9 * facing) + 0.6 * shine\n}\n"},{"module":"fn waves(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let add_2 = sin(0.7 * t + 5.0 * p.y) + sin(9.0 * sqrt(dot(p, p)) - 2.0 * t);\n    let add_5 = sin(t + 4.0 * p.x) + add_2 + vec3\u003cf32>(0.0, 2.1, 4.2);\n    return 0.5 + 0.5 * cos(add_5);\n}\n\nstruct View {\n    size: vec2\u003cf32>,\n    time: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform> the_view: View;\n\n@vertex\nfn vertex_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4\u003cf32> {\n    let corner = vec2\u003cf32>(f32((i \u003c\u003c 1u) & 2u), f32(i & 2u));\n    return vec4\u003cf32>(corner * 2.0 - 1.0, 0.0, 1.0);\n}\n\n@fragment\nfn fragment_main(@builtin(position) at: vec4\u003cf32>) -> @location(0) vec4\u003cf32> {\n    let size = the_view.size;\n    let p = (2.0 * at.xy - size) / min(size.x, size.y) * vec2\u003cf32>(1.0, -1.0);\n    return vec4\u003cf32>(waves(p, the_view.time), 1.0);\n}\n","name":"waves","wgsl":"fn waves(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let add_2 = sin(0.7 * t + 5.0 * p.y) + sin(9.0 * sqrt(dot(p, p)) - 2.0 * t);\n    let add_5 = sin(t + 4.0 * p.x) + add_2 + vec3\u003cf32>(0.0, 2.1, 4.2);\n    return 0.5 + 0.5 * cos(add_5);\n}\n","xetal":"## Three waves added, and a color for the height: the same cosine, its\n## phase different for red, green and blue.\nl:w_aves := { p t ->\n  x := 1 s_elect p\n  y := 2 s_elect p\n  far := s_qrt '+ r_/ p * p\n  height := (s_in t + 4.0 * x) + (s_in (0.7 * t) + 5.0 * y) + s_in (9.0 * far) - 2.0 * t\n  0.5 + 0.5 * c_os height + 0.0 2.1 4.2\n}\n"},{"module":"fn horizon(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let div = 1.0 / max(0.02, 0.1 - p.y);\n    let add_2 = i32(floor(2.0 * (p.x * div))) + i32(floor(2.0 * (t + div)));\n    let exp_ = exp(-0.12 * div);\n    let mul_6 = (0.25 + 0.65 * f32(floor_mod(add_2, 2))) * vec3\u003cf32>(1.0, 0.9, 0.75);\n    let mul_8 = vec3\u003cf32>(0.95, 0.55, 0.35) * exp(-1.5 * max(0.0, p.y - 0.1));\n    let add_4 = mul_8 + vec3\u003cf32>(0.05, 0.08, 0.2);\n    return select(add_4, exp_ * mul_6 + (1.0 - exp_) * add_4, p.y \u003c 0.1);\n}\n\nfn floor_mod(a: i32, b: i32) -> i32 {\n    let r = a % b;\n    return select(r, r + b, r != 0 && ((r \u003c 0) != (b \u003c 0)));\n}\n\nstruct View {\n    size: vec2\u003cf32>,\n    time: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform> the_view: View;\n\n@vertex\nfn vertex_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4\u003cf32> {\n    let corner = vec2\u003cf32>(f32((i \u003c\u003c 1u) & 2u), f32(i & 2u));\n    return vec4\u003cf32>(corner * 2.0 - 1.0, 0.0, 1.0);\n}\n\n@fragment\nfn fragment_main(@builtin(position) at: vec4\u003cf32>) -> @location(0) vec4\u003cf32> {\n    let size = the_view.size;\n    let p = (2.0 * at.xy - size) / min(size.x, size.y) * vec2\u003cf32>(1.0, -1.0);\n    return vec4\u003cf32>(horizon(p, the_view.time), 1.0);\n}\n","name":"horizon","wgsl":"fn horizon(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let div = 1.0 / max(0.02, 0.1 - p.y);\n    let add_2 = i32(floor(2.0 * (p.x * div))) + i32(floor(2.0 * (t + div)));\n    let exp_ = exp(-0.12 * div);\n    let mul_6 = (0.25 + 0.65 * f32(floor_mod(add_2, 2))) * vec3\u003cf32>(1.0, 0.9, 0.75);\n    let mul_8 = vec3\u003cf32>(0.95, 0.55, 0.35) * exp(-1.5 * max(0.0, p.y - 0.1));\n    let add_4 = mul_8 + vec3\u003cf32>(0.05, 0.08, 0.2);\n    return select(add_4, exp_ * mul_6 + (1.0 - exp_) * add_4, p.y \u003c 0.1);\n}\n\nfn floor_mod(a: i32, b: i32) -> i32 {\n    let r = a % b;\n    return select(r, r + b, r != 0 && ((r \u003c 0) != (b \u003c 0)));\n}\n","xetal":"## A checkered floor under an evening sky, moving toward us. A place\n## below the horizon is a point on the floor, 1 / depth away.\nl:h_orizon := { p t ->\n  x := 1 s_elect p\n  y := 2 s_elect p\n  away := 1.0 / 0.02 m_ax 0.1 - y\n  odd := f_loat ((f_loor 2.0 * x * away) + f_loor 2.0 * t + away) m_od 2\n  near := e_xp -0.12 * away\n  tile := (0.25 + 0.65 * odd) * 1.0 0.9 0.75\n  sky := (0.95 0.55 0.35 * e_xp -1.5 * 0.0 m_ax y - 0.1) + 0.05 0.08 0.2\n  y \u003c 0.1 ? (near * tile) + (1.0 - near) * sky\n  sky\n}\n"},{"module":"fn rings(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let mul_3 = 0.5 * vec2\u003cf32>(cos(0.5 * t), sin(0.8 * t));\n    let mul_4 = 3.0 * t;\n    let sub = p - mul_3;\n    let sub_3 = p - -mul_3;\n    let sin_3 = sin(24.0 * sqrt(dot(sub_3, sub_3)) - mul_4);\n    let add = sin(24.0 * sqrt(dot(sub, sub)) - mul_4) + sin_3;\n    return pow2(0.5 + 0.25 * add) * vec3\u003cf32>(0.3, 0.8, 1.0);\n}\n\nfn pow2(x: f32) -> f32 {\n    let x2 = x * x;\n    return x2;\n}\n\nstruct View {\n    size: vec2\u003cf32>,\n    time: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform> the_view: View;\n\n@vertex\nfn vertex_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4\u003cf32> {\n    let corner = vec2\u003cf32>(f32((i \u003c\u003c 1u) & 2u), f32(i & 2u));\n    return vec4\u003cf32>(corner * 2.0 - 1.0, 0.0, 1.0);\n}\n\n@fragment\nfn fragment_main(@builtin(position) at: vec4\u003cf32>) -> @location(0) vec4\u003cf32> {\n    let size = the_view.size;\n    let p = (2.0 * at.xy - size) / min(size.x, size.y) * vec2\u003cf32>(1.0, -1.0);\n    return vec4\u003cf32>(rings(p, the_view.time), 1.0);\n}\n","name":"rings","wgsl":"fn rings(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let mul_3 = 0.5 * vec2\u003cf32>(cos(0.5 * t), sin(0.8 * t));\n    let mul_4 = 3.0 * t;\n    let sub = p - mul_3;\n    let sub_3 = p - -mul_3;\n    let sin_3 = sin(24.0 * sqrt(dot(sub_3, sub_3)) - mul_4);\n    let add = sin(24.0 * sqrt(dot(sub, sub)) - mul_4) + sin_3;\n    return pow2(0.5 + 0.25 * add) * vec3\u003cf32>(0.3, 0.8, 1.0);\n}\n\nfn pow2(x: f32) -> f32 {\n    let x2 = x * x;\n    return x2;\n}\n","xetal":"## Rings of light around two moving centers, where they meet a pattern.\nl:r_ings := { p t ->\n  f_rom := { c -> s_qrt '+ r_/ (p - c) * p - c }\n  path := 0.5 * (c_os 0.5 * t) c_at s_in 0.8 * t\n  one := s_in (24.0 * f_rom path) - 3.0 * t\n  two := s_in (24.0 * f_rom n_eg path) - 3.0 * t\n  bright := (0.5 + 0.25 * one + two) ^ 2.0\n  bright * 0.3 0.8 1.0\n}\n"},{"module":"fn light(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let neg = -(0.6 * cos(6.0 * p + vec2\u003cf32>(0.0, 1.0)));\n    let cat = vec3\u003cf32>(neg, 1.0);\n    let div = cat / max(0.0001, sqrt(dot(cat, cat)));\n    let cat_3 = vec3\u003cf32>(cos(t), sin(t), 0.6);\n    let div_2 = cat_3 / max(0.0001, sqrt(dot(cat_3, cat_3)));\n    let add_2 = div_2 + vec3\u003cf32>(0.0, 0.0, 1.0);\n    let div_3 = add_2 / max(0.0001, sqrt(dot(add_2, add_2)));\n    let mul_10 = vec3\u003cf32>(0.85, 0.65, 0.3) * (0.1 + 0.9 * max(0.0, dot(div, div_2)));\n    return mul_10 + 0.6 * pow60(max(0.0, dot(div, div_3)));\n}\n\nfn pow60(x: f32) -> f32 {\n    let x2 = x * x;\n    let x4 = x2 * x2;\n    let x8 = x4 * x4;\n    let x16 = x8 * x8;\n    let x32 = x16 * x16;\n    return x32 * x16 * x8 * x4;\n}\n\nstruct View {\n    size: vec2\u003cf32>,\n    time: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform> the_view: View;\n\n@vertex\nfn vertex_main(@builtin(vertex_index) i: u32) -> @builtin(position) vec4\u003cf32> {\n    let corner = vec2\u003cf32>(f32((i \u003c\u003c 1u) & 2u), f32(i & 2u));\n    return vec4\u003cf32>(corner * 2.0 - 1.0, 0.0, 1.0);\n}\n\n@fragment\nfn fragment_main(@builtin(position) at: vec4\u003cf32>) -> @location(0) vec4\u003cf32> {\n    let size = the_view.size;\n    let p = (2.0 * at.xy - size) / min(size.x, size.y) * vec2\u003cf32>(1.0, -1.0);\n    return vec4\u003cf32>(light(p, the_view.time), 1.0);\n}\n","name":"light","wgsl":"fn light(p: vec2\u003cf32>, t: f32) -> vec3\u003cf32> {\n    let neg = -(0.6 * cos(6.0 * p + vec2\u003cf32>(0.0, 1.0)));\n    let cat = vec3\u003cf32>(neg, 1.0);\n    let div = cat / max(0.0001, sqrt(dot(cat, cat)));\n    let cat_3 = vec3\u003cf32>(cos(t), sin(t), 0.6);\n    let div_2 = cat_3 / max(0.0001, sqrt(dot(cat_3, cat_3)));\n    let add_2 = div_2 + vec3\u003cf32>(0.0, 0.0, 1.0);\n    let div_3 = add_2 / max(0.0001, sqrt(dot(add_2, add_2)));\n    let mul_10 = vec3\u003cf32>(0.85, 0.65, 0.3) * (0.1 + 0.9 * max(0.0, dot(div, div_2)));\n    return mul_10 + 0.6 * pow60(max(0.0, dot(div, div_3)));\n}\n\nfn pow60(x: f32) -> f32 {\n    let x2 = x * x;\n    let x4 = x2 * x2;\n    let x8 = x4 * x4;\n    let x16 = x8 * x8;\n    let x32 = x16 * x16;\n    return x32 * x16 * x8 * x4;\n}\n","xetal":"## The plainest lit surface: a wave of height, its slope the normal, and\n## a light that goes around.\nl:l_ight := { p t ->\n  slope := 0.6 * c_os (6.0 * p) + 0.0 1.0\n  n := l:u_nit (n_eg slope) c_at 1.0\n  light := l:u_nit (c_os t) c_at (s_in t) c_at 0.6\n  (n l:l_it light)_ 0.85 0.65 0.3\n}\n\n## A vector of length 1.\nl:u_nit := { v -> v / 0.0001 m_ax s_qrt '+ r_/ v * v }\n\n## Light from direction l on a surface with normal n and color c, seen\n## from the front: some everywhere, more where it faces the light, and\n## a highlight.\nl:l_it := { n l c ->\n  half := l:u_nit l + 0.0 0.0 1.0\n  facing := 0.0 m_ax '+ r_/ n * l\n  shine := (0.0 m_ax '+ r_/ n * half) ^ 60.0\n  (c * 0.1 + 0.9 * facing) + 0.6 * shine\n}\n"}];
+const el = (id) => document.getElementById(id);
+const view = el('view');
+let shown = demos[0], draw = null, paused = false, time = 0, last = 0;
+
+const say = (text) => { el('err').textContent = text; };
+const pick = (name) => {
+  shown = demos.find((d) => d.name === name) || demos[0];
+  for (const b of el('shaders').children) {
+    b.classList.toggle('on', b.name === shown.name);
+    b.setAttribute('aria-pressed', b.name === shown.name);
+  }
+  el('xetal').textContent = shown.xetal;
+  el('wgsl').textContent = shown.wgsl;
+  if (location.hash !== '#' + shown.name) history.replaceState(null, '', '#' + shown.name);
+};
+for (const d of demos) {
+  const b = document.createElement('button');
+  b.name = d.name; // not an id: the address names a shader, not a place to scroll to
+  b.textContent = d.name[0].toUpperCase() + d.name.slice(1);
+  b.addEventListener('click', () => pick(d.name));
+  el('shaders').append(b);
+}
+el('pause').addEventListener('click', () => {
+  paused = !paused;
+  el('pause').textContent = paused ? 'Play' : 'Pause';
+});
+addEventListener('hashchange', () => pick(location.hash.slice(1)));
+pick(location.hash.slice(1));
+
+const none = (why) => {
+  draw = null;
+  view.hidden = true;
+  el('still').hidden = false;
+  say(why + ' Below is a picture of the first shader. Current Chrome or Edge, or Safari 26 or later, draws them all.');
+};
+
+const start = async () => {
+  const adapter = await navigator.gpu?.requestAdapter();
+  if (!adapter) return none('This browser has no WebGPU here.');
+  const device = await adapter.requestDevice();
+  device.lost.then((info) => none('The GPU was lost: ' + info.message + '.'));
+  device.addEventListener('uncapturederror', (e) => say(e.error.message));
+  const context = view.getContext('webgpu');
+  const format = navigator.gpu.getPreferredCanvasFormat();
+  context.configure({ device, format });
+  const uniform = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  const made = new Map();
+  const ready = (demo) => {
+    if (!made.has(demo.name)) {
+      const module = device.createShaderModule({ code: demo.module });
+      const pipeline = device.createRenderPipeline({
+        layout: 'auto',
+        vertex: { module, entryPoint: 'vertex_main' },
+        fragment: { module, entryPoint: 'fragment_main', targets: [{ format }] },
+      });
+      const entries = [{ binding: 0, resource: { buffer: uniform } }];
+      made.set(demo.name, { pipeline, group: device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries }) });
+    }
+    return made.get(demo.name);
+  };
+  draw = () => {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    const size = [view.clientWidth, view.clientHeight].map((n) => Math.max(1, Math.round(n * scale)));
+    if (view.width !== size[0] || view.height !== size[1]) [view.width, view.height] = size;
+    device.queue.writeBuffer(uniform, 0, new Float32Array([...size, time, 0]));
+    const { pipeline, group } = ready(shown);
+    const encoder = device.createCommandEncoder();
+    const target = { view: context.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store' };
+    const pass = encoder.beginRenderPass({ colorAttachments: [target] });
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, group);
+    pass.draw(3);
+    pass.end();
+    device.queue.submit([encoder.finish()]);
+  };
+  const frame = (now) => {
+    if (!paused && last) time += Math.min(now - last, 100) / 1000;
+    last = now;
+    if (draw) { draw(); requestAnimationFrame(frame); }
+  };
+  requestAnimationFrame(frame);
+};
+start().catch((e) => none('WebGPU did not start: ' + e.message + '.'));
+</script>
+</body>
+</html>
