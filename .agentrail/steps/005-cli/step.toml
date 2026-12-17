@@ -1,8 +1,9 @@
 number = 5
 slug = "cli"
-status = "in-progress"
+status = "completed"
 description = 'Saga 1 step 4: cli (docs/plan.md "The tools", S8). The xetal-shader command: ...'
 role = "production"
 context_files = []
 created_at = "2026-12-15T13:12:51"
-commits = []
+completed_at = "2026-12-17T15:15:19"
+commits = ["5564a6fa8b2e81c5bab6963842919742a729590f"]
