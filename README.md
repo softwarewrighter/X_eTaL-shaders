@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://softwarewrighter.github.io/X_eTaL-shaders/"><img src="images/live-demo.png" alt="The live demo in Chrome: a ball with an orange and blue checkered pattern, lit from the upper right; buttons for the ball, waves, horizon, rings and light shaders above it; below it the X_eTaL function and the WGSL the compiler wrote from it" width="640"></a>
+  <br>
+  The ball shader on <a href="https://softwarewrighter.github.io/X_eTaL-shaders/">the live page</a>, in Chrome
 </p>
 
 # X_eTaL-shaders
