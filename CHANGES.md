@@ -12,6 +12,7 @@ bookkeeping (step complete, saga archive).
 
 ## 2026-12-16
 
+- 16:01 `chore` Saga 1 step 4 (live-demo) complete.
 - 16:01 `docs` The live demo is public: https://softwarewrighter.github.io/X_eTaL-shaders/, published from bdb9b75 to gh-pages. All five shaders looked at there in Chrome; the README's picture is taken from it.
 - 15:49 `feat` A live demo, built and served here (Saga 1 step 4): five shaders in examples/live, compiled by crates/shader-live into web/index.html and drawn through WebGPU, each beside its X_eTaL and its WGSL. just pages, serve and publish. The README begins with its link and picture. Each function is also compared with the evaluator.
 - 15:43 `chore` Saga 1 step 3 (wgsl) complete; a step for a live demo inserted after it.

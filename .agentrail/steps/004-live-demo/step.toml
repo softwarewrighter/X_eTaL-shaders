@@ -1,8 +1,9 @@
 number = 4
 slug = "live-demo"
-status = "in-progress"
+status = "completed"
 description = "Live demo (asked for by the user on 2026-12-16, ahead of Saga 5's studio): a ..."
 role = "production"
 context_files = []
 created_at = "2026-12-16T15:43:14"
-commits = []
+completed_at = "2026-12-16T16:01:39"
+commits = ["68d98fa27fe5b64a1a224dc19eb4025d87aca02e"]
