@@ -65,10 +65,10 @@ How this fits with the repositories it builds on:
 ## Status
 
 **Early.** Functions without loops become WGSL: the live demo draws five
-of them (`examples/live/`), and `tests/golden/` holds more. The page's
-shaders are compiled when it is built, not in the browser, and there is
-no command for your own files yet. What a shader may contain is
-defined in [`docs/shader-profile.md`](docs/shader-profile.md); the plan is
+of them (`examples/live/`), and `tests/golden/` holds more. The
+`xetal-shader` command does the same for your own ([the tour](#tour)).
+The page's shaders are compiled when it is built, not in the browser.
+What a shader may contain is defined in [`docs/shader-profile.md`](docs/shader-profile.md); the plan is
 [`docs/plan.md`](docs/plan.md). Trials behind it showed that
 X_eTaL-gpu's translator already accepts the functions a shader needs
 (diffuse light, a physically based material, a ray march), and what it
@@ -76,7 +76,7 @@ does not.
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| proof | one function compiled, drawn, and matched with a hand-written shader | started: functions become checked, validated WGSL, and the live demo draws some; not compared with a hand-written shader yet |
+| proof | one function compiled, drawn, and matched with a hand-written shader | started: the `xetal-shader` command makes checked, validated WGSL of a function, and the live demo draws some; not compared with a hand-written shader yet |
 | dsl | the macro library, uniforms, vertex stages, branches and loops | planned |
 | witness | GPU results compared with the evaluator's; Metal, Vulkan, Direct3D, OpenGL | planned |
 | surface | lighting, a CRT display and moving instances in X_eTaL-graphics | planned |
@@ -103,6 +103,71 @@ just serve         # on this machine: http://localhost:8137/
 
 The crates build only after `just toolchain`: they use X_eTaL-gpu's and
 X_eTaL's own crates from `work/`. `just` alone lists the recipes.
+
+## Tour
+
+After [building](#build), `scripts/xs` runs the `xetal-shader` command. A
+shader is a function of an X_eTaL library, and each of its parameters is
+given a shape: `p:2` is a vector of two Floats, `t:` is one Float.
+
+Can it be a shader?
+
+```
+$ scripts/xs check examples/live/Live.xtl --function r_ings --params "p:2 t:"
+examples/live/Live.xtl: r_ings: in the shader profile
+```
+
+Write it as WGSL (`--out FILE` writes a file):
+
+```
+$ scripts/xs compile examples/live/Live.xtl --function r_ings --params "p:2 t:"
+fn rings(p: vec2<f32>, t: f32) -> vec3<f32> {
+    let mul_3 = 0.5 * vec2<f32>(cos(0.5 * t), sin(0.8 * t));
+    let mul_4 = 3.0 * t;
+    let sub = p - mul_3;
+    let sub_3 = p - -mul_3;
+    let sin_3 = sin(24.0 * sqrt(dot(sub_3, sub_3)) - mul_4);
+    let add = sin(24.0 * sqrt(dot(sub, sub)) - mul_4) + sin_3;
+    return pow2(0.5 + 0.25 * add) * vec3<f32>(0.3, 0.8, 1.0);
+}
+
+fn pow2(x: f32) -> f32 {
+    let x2 = x * x;
+    return x2;
+}
+```
+
+See each step beside the WGSL it became (a step with none is part of
+another, or not needed):
+
+```
+$ scripts/xs inspect examples/live/Live.xtl --function r_ings --params "p:2 t:" --ir
+%p = input f32 [2]                            p: vec2<f32>
+%t = input f32 []                             t: f32
+%l = const f32 [] 0.8
+%mul = map mul %l %t                          0.8 * t
+%sin = map sin %mul                           sin(0.8 * t)
+%l_2 = const f32 [] 0.5
+%mul_2 = map mul %l_2 %t                      0.5 * t
+%cos = map cos %mul_2                         cos(0.5 * t)
+%cat = concat %cos %sin                       vec2<f32>(cos(0.5 * t), sin(0.8 * t))
+%mul_3 = map mul %l_2 %cat                    let mul_3 = 0.5 * vec2<f32>(cos(0.5 * t), sin(0.8 * t));
+%l_3 = const f32 [] 3.0
+%mul_4 = map mul %l_3 %t                      let mul_4 = 3.0 * t;
+...
+```
+
+A function that cannot be a shader is refused, with every reason found:
+
+```
+$ scripts/xs check tests/compile-fail/two-things.xtl --function s_cale --params "x:3"
+tests/compile-fail/two-things.xtl: s_cale: %div: division by zero: the divisor is 0
+tests/compile-fail/two-things.xtl: s_cale: %r_2: the number 1e300 is too large for a shader's f32 (at most 3.4028235e38)
+```
+
+`scripts/xs --help` has the parameter syntax and the exit codes;
+[`docs/shader-profile.md`](docs/shader-profile.md) says what a shader may
+contain.
 
 ## Links
 

@@ -1,0 +1,44 @@
+tests/compile-fail/arctangent.xtl: a_ngle: `a_tan` is outside the subset the device runs
+tests/compile-fail/big-array.xtl: m_any: %rs: an array of 2500 items (its shape is [50 50]): a shader's hold at most 2047
+tests/compile-fail/branch-array.xtl: m_ask: %branch_2: a condition is one Bool, and this one has the shape [3] (`m_ax` and `m_in` choose item by item)
+tests/compile-fail/ceiling.xtl: u_p: `c_eiling` is outside the subset the device runs
+tests/compile-fail/clock.xtl: n_ow: expected an array, got a primitive []TS
+tests/compile-fail/constant-int-overflow.xtl: w_raps: %r: the Int 4000000000 does not fit a shader's i32 (-2147483648 to 2147483647)
+tests/compile-fail/constant-log.xtl: l_ogZero: %log: a constant computed here is infinite in a shader's f32
+tests/compile-fail/constant-overflow.xtl: h_uge: %exp: a constant computed here is infinite in a shader's f32
+tests/compile-fail/constant-root.xtl: r_oot: %sqrt: a constant computed here is not a number
+tests/compile-fail/count-as-float.xtl: m_ean: type-mismatch: expected Int, found Float
+tests/compile-fail/empty-result.xtl: n_othing: %take: an empty array (its shape is [0]): a shader has none
+tests/compile-fail/error-function.xtl: b_lur: `e_rf` is outside the subset the device runs
+tests/compile-fail/float-by-zero.xtl: d_ivide: %div: division by zero: the divisor is 0
+tests/compile-fail/fold-empty.xtl: e_mptySum: %addr: reduce add of an empty array has no value
+tests/compile-fail/fold-minus.xtl: a_lternating: '- r_/ is outside the subset (+, *, m_ax, m_in)
+tests/compile-fail/function.xtl: a_dder: the function gives a function, which the device cannot return
+tests/compile-fail/guard-known.xtl: n_ever: %guard: always stops with "the far plane is behind the near one"
+tests/compile-fail/guard-library.xtl: d_ots: %guard: may stop with "Vector3 requires finite numbers and finite results", and a shader cannot stop
+tests/compile-fail/guard.xtl: c_hecked: %guard: may stop with "a distance is at least 0", and a shader cannot stop
+tests/compile-fail/hyperbolic.xtl: t_one: `t_anh` is outside the subset the device runs
+tests/compile-fail/int-by-zero.xtl: r_emainder: %mod: division by zero: the divisor is 0
+tests/compile-fail/int-too-big.xtl: o_ffset: %r: the Int 5000000000 does not fit a shader's i32 (-2147483648 to 2147483647)
+tests/compile-fail/loop-count.xtl: t_imes: %region: `p_ower` needs a count known while compiling; this one is known only when the shader runs
+tests/compile-fail/mixed-kinds.xtl: s_um: %add: map add needs arguments of one scalar type, got i64 and f64
+tests/compile-fail/mixed-shapes.xtl: s_um: %add: map add: shapes differ, [3] and [4] (only a single value extends)
+tests/compile-fail/negative-base.xtl: p_ower2: %pow: `^` of a negative number needs a whole exponent, known while compiling
+tests/compile-fail/number-too-big.xtl: s_cale: %r: the number 1e300 is too large for a shader's f32 (at most 3.4028235e38)
+tests/compile-fail/number-too-small.xtl: s_cale: %r: the number 1e-50 is too close to 0 for a shader's f32 (at least 1.1754944e-38)
+tests/compile-fail/position-computed.xtl: f_ourth: %sel: a position is outside 1..3
+tests/compile-fail/position-in-loop.xtl: d_rift: %sel: lookup: index 4 is outside 1..3
+tests/compile-fail/position-past.xtl: f_ourth: %sel: lookup: index 4 is outside 1..3
+tests/compile-fail/position-zero.xtl: z_eroth: %sel: lookup: index 0 is outside 1..3
+tests/compile-fail/random.xtl: n_oise: `r_oll!` is outside the subset the device runs
+tests/compile-fail/recursion-mutual.xtl: p_ing: `p_ing` calls itself, which a shader cannot: use a fold, or `p_ower` with a known count
+tests/compile-fail/recursion.xtl: h_alve: `h_alve` calls itself, which a shader cannot: use a fold, or `p_ower` with a known count
+tests/compile-fail/scan.xtl: r_unning: s_\ (a scan) is not in the IR yet
+tests/compile-fail/self-application.xtl: l_oop: infinite-type: a type would contain itself: a -> b
+tests/compile-fail/sort.xtl: i_nOrder: `s_ort` is outside the subset the device runs
+tests/compile-fail/text.xtl: n_ame: the function gives a text, which the device cannot return
+tests/compile-fail/tuple.xtl: b_oth: the function gives a tuple, which the device cannot return
+tests/compile-fail/two-things.xtl: s_cale: %div: division by zero: the divisor is 0
+tests/compile-fail/two-things.xtl: s_cale: %r_2: the number 1e300 is too large for a shader's f32 (at most 3.4028235e38)
+tests/compile-fail/where.xtl: b_right: the function gives a bounded Boolean positions (count/first only), which the device cannot return
+tests/compile-fail/zero-in-loop.xtl: s_hrink: %local2: division by zero: the divisor is 0

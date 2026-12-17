@@ -1,3 +1,3 @@
 ## params: x:
 ## says: expected an array, got a primitive []TS
-l:n_ow := { x -> x * 1 s_elect []TS }
+l:n_ow := { x -> x * f_loat 1 s_elect []TS }

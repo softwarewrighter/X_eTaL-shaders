@@ -23,9 +23,10 @@ pin name ref="origin/main":
 build:
     cargo build --workspace
 
-# Test the crates and the libraries
+# Test the crates, the command's output and the libraries
 test:
     cargo test --workspace
+    scripts/test-cli.sh
     scripts/test-libs.sh
 
 # No compiler or clippy warnings, in every workspace

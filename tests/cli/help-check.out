@@ -1,0 +1,11 @@
+Say whether a function can be a shader, and every reason it cannot
+
+Usage: xetal-shader check --function <NAME> --params <PARAMS> <FILE>
+
+Arguments:
+  <FILE>  The X_eTaL library (.xtl) the function is in
+
+Options:
+      --function <NAME>  The function, as the library exports it: l_ambert or l:l_ambert
+      --params <PARAMS>  Its parameters in order, as "n:3 m:4x4 t: i:int b:bool"
+  -h, --help             Print help

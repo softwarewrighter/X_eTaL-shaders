@@ -1,0 +1,2 @@
+command = "../../target/debug/xetal-shader inspect ../../crates/shader-lower/tests/fixtures/Probes.xtl --function m_arch --params 'o:3 d:3' --ir"
+exit_code = 1

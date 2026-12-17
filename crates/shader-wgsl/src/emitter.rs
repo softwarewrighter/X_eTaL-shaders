@@ -54,6 +54,10 @@ impl<'a> Emitter<'a> {
         }
         let output = self.program.program.outputs[0];
         self.count(output)?;
+        let mut written: Vec<(usize, String)> = inputs
+            .iter()
+            .map(|i| (*i, format!("{}: {}", self.names[*i], self.types[*i].name())))
+            .collect();
         let mut body = String::new();
         for (i, value) in values.iter().enumerate() {
             if self.uses[i] == 0 || value.op == Op::Input {
@@ -62,10 +66,13 @@ impl<'a> Emitter<'a> {
             let text = self.render(ValueId(i))?;
             let once = self.uses[i] == 1 && !self.parts[i];
             if once && (text.text().len() <= SHORT || i == output.0) {
+                written.push((i, text.text().to_string()));
                 self.short[i] = Some(text);
             } else {
                 self.names[i] = names.fresh(&value.name);
-                body += &format!("    let {} = {};\n", self.names[i], text.text());
+                let line = format!("let {} = {};", self.names[i], text.text());
+                body += &format!("    {line}\n");
+                written.push((i, line));
             }
         }
         body += &format!("    return {};\n", self.whole(output).text());
@@ -74,6 +81,7 @@ impl<'a> Emitter<'a> {
             name,
             text: format!("{head} {{\n{body}}}\n"),
             helpers: self.helpers,
+            written,
         })
     }
 

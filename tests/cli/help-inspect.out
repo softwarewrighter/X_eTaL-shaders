@@ -1,0 +1,12 @@
+Show what a function became: its types, or with --ir every value
+
+Usage: xetal-shader inspect [OPTIONS] --function <NAME> --params <PARAMS> <FILE>
+
+Arguments:
+  <FILE>  The X_eTaL library (.xtl) the function is in
+
+Options:
+      --function <NAME>  The function, as the library exports it: l_ambert or l:l_ambert
+      --params <PARAMS>  Its parameters in order, as "n:3 m:4x4 t: i:int b:bool"
+      --ir               Each value of the lowered program beside its WGSL
+  -h, --help             Print help

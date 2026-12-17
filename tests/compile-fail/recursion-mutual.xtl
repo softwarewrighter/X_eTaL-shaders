@@ -1,0 +1,4 @@
+## params: x:
+## says: `p_ing` calls itself, which a shader cannot: use a fold, or `p_ower` with a known count
+l:p_ing := { x -> l:p_ong x }
+l:p_ong := { x -> l:p_ing x }

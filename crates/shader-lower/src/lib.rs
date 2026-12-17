@@ -17,8 +17,12 @@ mod function;
 mod lower;
 mod param;
 
+mod source;
+mod syntax;
+
 pub use error::LowerError;
 pub use lower::lower;
 pub use param::Param;
+pub use syntax::parameters;
 pub use xetal_gpu_xir::Checked;
 pub use xetal_gpu_xir::ir::{Op, Scalar, Shape, Ty};

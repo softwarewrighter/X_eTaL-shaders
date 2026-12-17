@@ -1,0 +1,47 @@
+Shaders written in X_eTaL: check a function, compile it to WGSL, see what it became
+
+Usage: xetal-shader <COMMAND>
+
+Commands:
+  check    Say whether a function can be a shader, and every reason it cannot
+  compile  Write a function as a shader
+  inspect  Show what a function became: its types, or with --ir every value
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+PARAMETERS:
+  A shader's shapes are fixed, so each parameter is given one, in order:
+    n:3      a vector of 3 Floats       t:       one Float
+    m:4x4    a matrix, rows first       i:int    one Int
+    k:int:3  a vector of 3 Ints         b:bool   one Bool
+
+EXAMPLES:
+  xetal-shader check Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:"
+  xetal-shader compile Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:"
+  xetal-shader compile Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:" --out light.wgsl
+  xetal-shader inspect Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:" --ir
+
+  FILE is an X_eTaL library. What it imports is found beside it, then in
+  the directories of XETAL_PATH.
+
+EXIT CODES:
+  0  done
+  1  the X_eTaL is at fault: it has an error, has no such function, or is
+     outside the profile
+  2  the command is: a wrong option, parameter, target or file name
+
+AI CODING AGENT INSTRUCTIONS:
+  1. docs/shader-profile.md says what a shader may contain and what its
+     numbers become. A refusal names the reason; change the X_eTaL, never
+     the WGSL it became.
+  2. `check` first: it gives every reason it can find at once. A value
+     named %like_this in a reason is in the table of `inspect --ir`.
+  3. A function in the profile may have no WGSL yet (one with a loop):
+     `check` says so and exits 0, `compile` exits 1.
+  4. Compare a function with the evaluator (`xetal`), not by its looks.

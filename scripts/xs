@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The xetal-shader command, built first if it needs to be, run in the
+# current directory.
+#   scripts/xs check FILE.xtl --function l_ambert --params "n:3 l:3 c:3"
+set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+exec cargo run -q --manifest-path "$root/Cargo.toml" -p shader-cli -- "$@"

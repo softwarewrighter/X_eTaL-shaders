@@ -1,4 +1,5 @@
 ## params: x:3
+## says: %branch_2: a condition is one Bool, and this one has the shape [3] (`m_ax` and `m_in` choose item by item)
 l:m_ask := { x -> x > 0.5 ? x
   0.0
 }

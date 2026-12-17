@@ -24,6 +24,10 @@ pub(crate) fn reasons(op: &Op, types: &[Ty], known: &Known) -> Vec<String> {
         Op::Lookup { axis, idx, arg } => {
             of(idx).and_then(|at| position(at, types[arg.0].shape.0[axis - 1]))
         }
+        Op::Select { cond, .. } if !types[cond.0].shape.0.is_empty() => Some(format!(
+            "a condition is one Bool, and this one has the shape {} (`m_ax` and `m_in` choose item by item)",
+            types[cond.0].shape
+        )),
         Op::Guard { cond, message } => guard(of(cond), message),
         _ => None,
     };

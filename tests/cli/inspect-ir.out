@@ -1,0 +1,29 @@
+%n = input f32 [3]                            n: vec3<f32>
+%l = input f32 [3]                            l: vec3<f32>
+%c = input f32 [3]                            c: vec3<f32>
+%r = const f32 [3] 0.0 0.0 1.0
+%add = map add %l %r                          let add = l + vec3<f32>(0.0, 0.0, 1.0);
+%mul = map mul %add %add
+%addr = reduce add %mul                       dot(add, add)
+%sqrt = map sqrt %addr                        sqrt(dot(add, add))
+%l_2 = const f32 [] 0.0001
+%max = map max %l_2 %sqrt                     max(0.0001, sqrt(dot(add, add)))
+%div = map div %add %max                      add / max(0.0001, sqrt(dot(add, add)))
+%mul_2 = map mul %n %l
+%addr_2 = reduce add %mul_2                   dot(n, l)
+%l_3 = const f32 [] 0.0
+%max_2 = map max %l_3 %addr_2                 max(0.0, dot(n, l))
+%mul_3 = map mul %n %div
+%addr_3 = reduce add %mul_3                   let addr_3 = dot(n, add / max(0.0001, sqrt(dot(add, add))));
+%max_3 = map max %l_3 %addr_3                 max(0.0, addr_3)
+%r_2 = const f32 [] 60.0
+%pow = map pow %max_3 %r_2                    pow60(max(0.0, addr_3))
+%l_4 = const f32 [] 0.6
+%mul_4 = map mul %l_4 %pow                    0.6 * pow60(max(0.0, addr_3))
+%l_5 = const f32 [] 0.9
+%mul_5 = map mul %l_5 %max_2                  0.9 * max(0.0, dot(n, l))
+%l_6 = const f32 [] 0.1
+%add_2 = map add %l_6 %mul_5                  0.1 + 0.9 * max(0.0, dot(n, l))
+%mul_6 = map mul %c %add_2                    c * (0.1 + 0.9 * max(0.0, dot(n, l)))
+%add_3 = map add %mul_6 %mul_4                c * (0.1 + 0.9 * max(0.0, dot(n, l))) + 0.6 * pow60(max(0.0, addr_3))
+output %add_3

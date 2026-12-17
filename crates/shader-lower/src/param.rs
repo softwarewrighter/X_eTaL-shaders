@@ -35,24 +35,24 @@ impl Param {
 /// At least one, each with a plain name of its own and no empty axis.
 pub(crate) fn check(params: &[Param]) -> Result<(), LowerError> {
     if params.is_empty() {
-        return Err(LowerError::new(
+        return Err(LowerError::request(
             "no parameters: a shader function takes at least one",
         ));
     }
     let mut seen = HashSet::new();
     for Param { name, ty } in params {
         if !is_plain(name) {
-            return Err(LowerError::new(format!(
+            return Err(LowerError::request(format!(
                 "`{name}` is not a parameter name: letters, digits and _, a letter first"
             )));
         }
         if !seen.insert(name) {
-            return Err(LowerError::new(format!(
+            return Err(LowerError::request(format!(
                 "the parameter `{name}` is given twice"
             )));
         }
         if ty.shape.0.contains(&0) {
-            return Err(LowerError::new(format!(
+            return Err(LowerError::request(format!(
                 "the parameter `{name}` is empty: its shape is {}",
                 ty.shape
             )));

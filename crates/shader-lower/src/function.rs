@@ -13,7 +13,7 @@ pub(crate) fn exported(name: &str) -> Result<&str, LowerError> {
     if is_plain(plain) {
         return Ok(plain);
     }
-    Err(LowerError::new(format!(
+    Err(LowerError::request(format!(
         "`{name}` is not a function name: give one a library exports, as l_ambert or l:l_ambert"
     )))
 }
@@ -24,18 +24,18 @@ pub(crate) fn exported(name: &str) -> Result<&str, LowerError> {
 pub(crate) fn import(file: &Path, alias: &str) -> Result<String, LowerError> {
     let shown = file.display();
     if file.extension().is_none_or(|e| e != "xtl") {
-        return Err(LowerError::new(format!(
+        return Err(LowerError::request(format!(
             "{shown} is not an X_eTaL library (.xtl)"
         )));
     }
     let full = file
         .canonicalize()
-        .map_err(|e| LowerError::new(format!("cannot read {shown}: {e}")))?;
+        .map_err(|e| LowerError::request(format!("cannot read {shown}: {e}")))?;
     match full.to_str() {
         Some(path) if !path.contains(['"', '\\', '\n']) => {
             Ok(format!("\"{alias}\" u_se< \"{path}\""))
         }
-        _ => Err(LowerError::new(format!(
+        _ => Err(LowerError::request(format!(
             "{shown}: its full path has a character an X_eTaL import cannot hold"
         ))),
     }

@@ -6,7 +6,7 @@ use xetal_gpu_lower::lower_function_regions;
 use xetal_gpu_xir::ir::Ty;
 use xetal_gpu_xir::{Checked, check};
 
-use crate::{LowerError, Param, function, param};
+use crate::{LowerError, Param, function, param, source};
 
 /// The alias the function's library is imported under.
 const ALIAS: &str = "shader:";
@@ -24,12 +24,14 @@ pub fn lower(file: &Path, function: &str, params: &[Param]) -> Result<Checked, L
         .map(|p| (p.name.clone(), p.ty.clone()))
         .collect();
     let refused = |e: xetal_gpu_xir::Error| {
-        LowerError::new(format!(
+        LowerError::program(format!(
             "{}: {name}: {}",
             file.display(),
             e.0.replace(ALIAS, "")
         ))
     };
+    let checked = source::check(&import, &format!("{ALIAS}{name}"), params);
+    checked.map_err(|e| refused(xetal_gpu_xir::Error(e)))?;
     // The function by its bare name: it is given the parameters one
     // after another, however many it takes.
     let lowered = lower_function_regions(

@@ -26,6 +26,9 @@ pub struct Function {
     pub name: String,
     pub text: String,
     pub helpers: BTreeMap<String, String>,
+    /// Each value that has text of its own, in order: its place in the
+    /// program and the text. The others are part of another's, or unused.
+    pub written: Vec<(usize, String)>,
 }
 
 /// The function, then what it calls.

@@ -10,6 +10,11 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 recorded, `plan` saga planning and reordering, `chore` agentrail
 bookkeeping (step complete, saga archive).
 
+## 2026-12-17
+
+- 13:41 `feat` The xetal-shader command (Saga 1 step 5, cli): check, compile and inspect for one function of a library, run by scripts/xs; reg-rs baselines in tests/cli; a tour in the README, run by the gate. Its test on broken files found that a function calling itself ended the process: types, cycles and size are now checked before lowering (asks GP9, GP10).
+- 13:41 `fix` A guard whose condition is an array is refused, as the evaluator does; it was compiled to a choice item by item, and the test that should have caught it expected nothing (ask GP11).
+
 ## 2026-12-16
 
 - 16:01 `chore` Saga 1 step 4 (live-demo) complete.

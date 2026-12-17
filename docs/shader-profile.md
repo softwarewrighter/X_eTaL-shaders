@@ -58,11 +58,13 @@ every other shape follows from them while compiling.
 | `c_eiling` | not yet; `n_eg f_loor n_eg x` is the same | `ceiling` |
 | `w_here` | its length depends on the data | `where` |
 | `s_ort` | not yet | `sort` |
+| a function that calls itself | a shader cannot; use a fold, or `p_ower` with a known count | `recursion` `recursion-mutual` |
 | `r_oll!` | a shader has no source of chance; pass a seed | `random` |
 | `[]TS` and the other ways to ask the system | a shader has no system; pass the time | `clock` |
 | a tuple as the result | a function gives one array; join the parts with `c_at`, or write a function for each | `tuple` |
 | text as the result | a shader has no text | `text` |
 | a function as the result | usually an argument is missing from the interface | `function` |
+| an Int where a Float is needed, or any other type error | an error in X_eTaL too; write `f_loat t_ally x` | `count-as-float` `self-application` |
 | two shapes that do not agree | an error in X_eTaL too | `mixed-shapes` |
 | an array of more than 2047 items | the most WGSL promises to build (WGSL 2.4) | `big-array` |
 
@@ -115,10 +117,6 @@ convert. A written `2` is either, as needed.
 | an Int with a Float | refused | `mixed-kinds` |
 
 An overflow at run time is yours to avoid.
-
-One exception is known: an Int taken from a shape, as in
-`x * t_ally x`, is accepted here where the evaluator refuses to mix it
-with a Float. Write `x * f_loat t_ally x` (ask GP9).
 
 ### Floored division
 

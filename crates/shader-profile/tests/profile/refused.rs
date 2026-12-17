@@ -21,6 +21,7 @@ fn each_says_why() {
     for file in files() {
         let case = cases(&file).remove(0);
         let (says, wanted) = (reasons(&case), case.notes("says"));
+        assert!(!wanted.is_empty(), "{} has no `says:` line", file.display());
         if says != wanted {
             wrong += &format!(
                 "{}\n  says   {says:#?}\n  wanted {wanted:#?}\n",

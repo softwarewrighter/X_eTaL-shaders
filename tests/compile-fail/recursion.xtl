@@ -1,0 +1,5 @@
+## params: x:
+## says: `h_alve` calls itself, which a shader cannot: use a fold, or `p_ower` with a known count
+l:h_alve := { x -> x < 1.0 ? x
+  l:h_alve 0.5 * x
+}

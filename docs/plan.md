@@ -372,6 +372,15 @@ its page, and step interface its entry points.
 
 ## Traps already seen
 
+- **The lowering does not check types, and inlines without end.** It took
+  an Int for a Float (GP9), chose item by item where a guard's condition
+  was an array (GP11), and overflowed its stack, ending the process, on a
+  function that calls itself (GP10). `shader-lower` therefore checks types
+  with `xetal-types`, and looks for cycles and size in Core, first; the
+  profile refuses the conditions.
+- **A test with nothing to expect passes.** The array condition was
+  listed as refused and was accepted: its file had no `says:` line. The
+  suite now fails on such a file.
 - **The lowering's pin is behind X_eTaL.** It fails on X_eTaL of
   2026-12-14. Do not move `XETAL_COMMIT` past what it builds on (ask
   GP1).

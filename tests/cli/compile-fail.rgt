@@ -1,0 +1,2 @@
+command = "../../scripts/compile-fail.sh"
+exit_code = 0

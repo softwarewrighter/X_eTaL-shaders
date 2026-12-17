@@ -1,0 +1,6 @@
+%o = input f32 [3]
+%d = input f32 [3]
+%state = const f32 [] 0.0
+%capture = const f32 [] 1.0
+%region = region repeat:32 %state %d %o %capture body { %state = input f32 []; %capture0 = input f32 [3]; %capture1 = input f32 [3]; %capture2 = input f32 []; %local1 = map mul %capture0 %state; %local2 = map add %capture1 %local1; %local3 = map mul %local2 %local2; %local4 = reduce add %local3; %local5 = map sqrt %local4; %local7 = map sub %local5 %capture2; %local8 = map add %state %local7; output %local8 }
+output %region

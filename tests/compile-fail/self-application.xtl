@@ -1,0 +1,6 @@
+## params: x:
+## says: infinite-type: a type would contain itself: a -> b
+l:l_oop := { x ->
+  w_o := { h_o -> h_o 'h_o }
+  w_o 'w_o
+}

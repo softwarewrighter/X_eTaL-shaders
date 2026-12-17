@@ -1,0 +1,21 @@
+[package]
+name = "shader-cli"
+description = "xetal-shader: check, compile and inspect shaders written in X_eTaL"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "xetal-shader"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+naga = { workspace = true, features = ["wgsl-in"] }
+shader-lower.workspace = true
+shader-profile.workspace = true
+shader-wgsl.workspace = true
+xetal-gpu-xir.workspace = true
