@@ -1,0 +1,15 @@
+## Triangle: the color of X_eTaL-graphics' triangle, written in X_eTaL.
+## Under the interface flat-v1, a fragment function is given the color
+## between the corners and gives red, green, blue and opacity.
+## Import: "tr:" u_se< "Triangle"
+
+## The color between the corners, opaque.
+## run: c:3 = 0.2 0.5 0.9
+l:c_olor := { c -> c c_at 1.0 }
+
+## Only the color's brightness, for a function that does more.
+## run: c:3 = 0.2 0.5 0.9
+l:g_ray := { c ->
+  bright := '+ r_/ c * 0.3 0.59 0.11
+  bright c_at bright c_at bright c_at 1.0
+}

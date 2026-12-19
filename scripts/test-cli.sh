@@ -21,6 +21,8 @@ regtest xetal-shader "$root/tests/cli" \
   "inspect|$xs inspect $lit|" "inspect-ir|$xs inspect $lit --ir|" \
   "check-loop|$xs check $march|" "compile-loop|$xs compile $march|" \
   "inspect-loop|$xs inspect $march --ir|" \
+  "compile-flat|$xs compile ../../examples/triangle/Triangle.xtl --interface flat-v1 --fragment c_olor|" \
+  "wrong-fragment|$xs compile ../../examples/live/Live.xtl --interface flat-v1 --fragment u_nit|" \
   "wrong-target|$xs compile $lit --target msl|" \
   "wrong-parameter|$xs check $live l_it --params n:vec3|" \
   "wrong-file|$xs check nowhere.xtl --function l_it --params n:3|" \

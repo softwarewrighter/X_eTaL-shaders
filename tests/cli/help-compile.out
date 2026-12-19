@@ -1,13 +1,16 @@
 Write a function as a shader
 
-Usage: xetal-shader compile [OPTIONS] --function <NAME> --params <PARAMS> <FILE>
+Usage: xetal-shader compile [OPTIONS] <FILE>
 
 Arguments:
   <FILE>  The X_eTaL library (.xtl) the function is in
 
 Options:
-      --function <NAME>  The function, as the library exports it: l_ambert or l:l_ambert
-      --params <PARAMS>  Its parameters in order, as "n:3 m:4x4 t: i:int b:bool"
-      --target <TARGET>  The shading language: wgsl [default: wgsl]
-      --out <OUT>        The file to write (default: print it)
-  -h, --help             Print help
+      --function <NAME>   The function, as the library exports it: l_ambert or l:l_ambert (not with --interface)
+      --params <PARAMS>   Its parameters in order, as "n:3 m:4x4 t: i:int b:bool" (not with --interface)
+      --interface <NAME>  A whole module for this interface (flat-v1, or a .xtln file); --out is then a directory for its three files
+      --fragment <NAME>   With --interface: the function of the fragment stage
+      --vertex <NAME>     With --interface: the function of the vertex stage (not yet)
+      --target <TARGET>   The shading language: wgsl [default: wgsl]
+      --out <OUT>         The file to write, or with --interface the directory (default: print it)
+  -h, --help              Print help

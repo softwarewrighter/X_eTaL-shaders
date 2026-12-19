@@ -26,9 +26,17 @@ EXAMPLES:
   xetal-shader compile Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:"
   xetal-shader compile Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:" --out light.wgsl
   xetal-shader inspect Light.xtl --function l_ambert --params "n:3 l:3 c:3 a:" --ir
+  xetal-shader compile Triangle.xtl --interface flat-v1 --fragment c_olor --out build/
 
   FILE is an X_eTaL library. What it imports is found beside it, then in
   the directories of XETAL_PATH.
+
+INTERFACES:
+  With --interface, compile writes a whole module: the entry points the
+  interface names, around the --fragment function, which is given the
+  values between the stages in order. With --out DIR it writes
+  NAME.wgsl, NAME.interface.json and NAME.map.json (interfaces/README.md).
+  Built in: flat-v1 (unlit triangles with a color at each corner).
 
 EXIT CODES:
   0  done

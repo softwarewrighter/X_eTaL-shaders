@@ -577,10 +577,20 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "naga",
+ "shader-interface",
  "shader-lower",
+ "shader-module",
  "shader-profile",
  "shader-wgsl",
  "xetal-gpu-xir",
+]
+
+[[package]]
+name = "shader-interface"
+version = "0.1.0"
+dependencies = [
+ "shader-lower",
+ "xetal-xtln",
 ]
 
 [[package]]
@@ -603,6 +613,20 @@ dependencies = [
  "xetal-ir",
  "xetal-program",
  "xetal-types",
+]
+
+[[package]]
+name = "shader-module"
+version = "0.1.0"
+dependencies = [
+ "naga",
+ "serde_json",
+ "shader-interface",
+ "shader-lower",
+ "shader-profile",
+ "shader-wgsl",
+ "wgsl-text",
+ "xetal-gpu-xir",
 ]
 
 [[package]]

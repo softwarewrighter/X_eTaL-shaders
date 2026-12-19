@@ -1,6 +1,6 @@
 //! The function a command is asked about.
 
-use shader_lower::{LowerError, lower, parameters};
+use shader_lower::{LowerError, Param, lower, parameters};
 use shader_profile::Checked;
 
 use crate::cli::Function;
@@ -24,9 +24,9 @@ impl Failed {
         }
     }
 
-    pub fn command(message: String) -> Failed {
+    pub fn command(message: impl Into<String>) -> Failed {
         Failed {
-            message,
+            message: message.into(),
             code: 2,
             ..Failed::default()
         }
@@ -43,10 +43,23 @@ impl From<LowerError> for Failed {
 }
 
 impl Function {
+    pub fn name(&self) -> Result<&str, Failed> {
+        let missing = || Failed::command("which function? give --function NAME");
+        self.function.as_deref().ok_or_else(missing)
+    }
+
+    /// The function as a program of the shader profile, for the
+    /// parameters of --params.
+    pub fn program(&self) -> Result<Checked, Failed> {
+        let missing = || Failed::command("give the function's parameters: --params \"n:3 t:\"");
+        let params = parameters(self.params.as_deref().ok_or_else(missing)?)?;
+        self.program_for(&params)
+    }
+
     /// The function as a program of the shader profile. Each reason it
     /// is not one is a line beginning with the file and the function.
-    pub fn program(&self) -> Result<Checked, Failed> {
-        let lowered = lower(&self.file, &self.function, &parameters(&self.params)?)?;
+    pub fn program_for(&self, params: &[Param]) -> Result<Checked, Failed> {
+        let lowered = lower(&self.file, self.name()?, params)?;
         shader_profile::check(&lowered).map_err(|refused| {
             let reasons = refused.to_string();
             let lines: Vec<String> = reasons.lines().map(|line| self.says(line)).collect();
@@ -56,6 +69,7 @@ impl Function {
 
     /// `text`, after the file and the function it is about.
     pub fn says(&self, text: impl std::fmt::Display) -> String {
-        format!("{}: {}: {text}", self.file.display(), self.function)
+        let function = self.function.as_deref().unwrap_or("");
+        format!("{}: {function}: {text}", self.file.display())
     }
 }

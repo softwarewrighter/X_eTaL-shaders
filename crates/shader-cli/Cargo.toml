@@ -19,3 +19,5 @@ shader-lower.workspace = true
 shader-profile.workspace = true
 shader-wgsl.workspace = true
 xetal-gpu-xir.workspace = true
+shader-interface.workspace = true
+shader-module.workspace = true

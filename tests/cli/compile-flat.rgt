@@ -1,0 +1,2 @@
+command = "../../target/debug/xetal-shader compile ../../examples/triangle/Triangle.xtl --interface flat-v1 --fragment c_olor"
+exit_code = 0

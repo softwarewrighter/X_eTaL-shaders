@@ -4,8 +4,8 @@
 mod asked;
 mod cli;
 mod commands;
+mod module;
 mod table;
-mod version;
 
 pub use cli::Cli;
 

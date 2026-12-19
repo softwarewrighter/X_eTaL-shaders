@@ -76,7 +76,7 @@ does not.
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| proof | one function compiled, drawn, and matched with a hand-written shader | started: the `xetal-shader` command makes checked, validated WGSL of a function, and the live demo draws some; not compared with a hand-written shader yet |
+| proof | one function compiled, drawn, and matched with a hand-written shader | started: the `xetal-shader` command makes checked, validated WGSL of a function, and a whole module for the interface flat-v1 with the entry points of X_eTaL-graphics' triangle, and the live demo draws some; not compared with a hand-written shader yet |
 | dsl | the macro library, uniforms, vertex stages, branches and loops | planned |
 | witness | GPU results compared with the evaluator's; Metal, Vulkan, Direct3D, OpenGL | planned |
 | surface | lighting, a CRT display and moving instances in X_eTaL-graphics | planned |
@@ -163,6 +163,26 @@ A function that cannot be a shader is refused, with every reason found:
 $ scripts/xs check tests/compile-fail/two-things.xtl --function s_cale --params "x:3"
 tests/compile-fail/two-things.xtl: s_cale: %div: division by zero: the divisor is 0
 tests/compile-fail/two-things.xtl: s_cale: %r_2: the number 1e300 is too large for a shader's f32 (at most 3.4028235e38)
+```
+
+With an interface, `compile` writes a whole module: the entry points a
+pipeline asks for, around the function ([`interfaces/`](interfaces/README.md)).
+With `--out DIR` it writes the module and two JSON files that describe it.
+
+```
+$ scripts/xs compile examples/triangle/Triangle.xtl --interface flat-v1 --fragment c_olor
+// flat-v1 (version 1), written by xetal-shader from examples/triangle/Triangle.xtl, function c_olor.
+
+struct VertexIn {
+    @location(0) position: vec2<f32>,
+    @location(1) color: vec3<f32>,
+};
+
+struct VertexOut {
+    @builtin(position) position: vec4<f32>,
+    @location(0) color: vec3<f32>,
+};
+...
 ```
 
 `scripts/xs --help` has the parameter syntax and the exit codes;

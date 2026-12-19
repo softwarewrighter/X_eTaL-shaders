@@ -10,6 +10,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 recorded, `plan` saga planning and reordering, `chore` agentrail
 bookkeeping (step complete, saga archive).
 
+## 2026-12-19
+
+- 12:55 `feat` Interfaces (Saga 1 step 6): interfaces/flat-v1.xtln, read by X_eTaL's own .xtln reader (crates/shader-interface); compile --interface flat-v1 --fragment F writes a whole module (crates/shader-module) and, with --out DIR, NAME.interface.json and NAME.map.json, schemas in interfaces/README.md. The module made from examples/triangle reflects through Naga exactly as X_eTaL-graphics' triangle.wgsl does; the same input gives the same bytes in two directories.
+
 ## 2026-12-17
 
 - 15:15 `chore` Saga 1 step 5 (cli) complete.

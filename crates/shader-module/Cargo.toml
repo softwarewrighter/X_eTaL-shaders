@@ -1,0 +1,21 @@
+[package]
+name = "shader-module"
+description = "A whole WGSL module: entry points from an interface around a compiled function, and its artifacts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+shader-interface.workspace = true
+shader-wgsl.workspace = true
+wgsl-text.workspace = true
+xetal-gpu-xir.workspace = true
+
+[dev-dependencies]
+naga = { workspace = true, features = ["wgsl-in"] }
+shader-lower.workspace = true
+shader-profile.workspace = true

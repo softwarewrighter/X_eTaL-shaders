@@ -1,6 +1,6 @@
 number = 6
 slug = "interface"
-status = "pending"
+status = "in-progress"
 description = "Saga 1 step 5: interface (docs/plan.md S9, S10; asks GR2, GP6). flat-v1, the ..."
 role = "production"
 context_files = []

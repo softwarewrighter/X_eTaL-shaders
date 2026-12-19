@@ -194,3 +194,93 @@ fn broken_files_are_errors() {
         assert!(code == 1 && !err.is_empty(), "file {i}: {code} {err}");
     }
 }
+
+#[test]
+fn a_module_is_the_same_bytes_wherever_it_is_made() {
+    let source = std::fs::read(root().join("examples/triangle/Triangle.xtl")).expect("the example");
+    let mut made = Vec::new();
+    for place in ["here", "there"] {
+        let dir = scratch(&format!("same/{place}"));
+        std::fs::write(dir.join("Triangle.xtl"), &source).expect("a copy");
+        std::fs::create_dir_all(dir.join("out")).expect("out");
+        let args = [
+            "compile",
+            "Triangle.xtl",
+            "--interface",
+            "flat-v1",
+            "--fragment",
+            "c_olor",
+            "--out",
+            "out",
+        ];
+        let out = Command::new(env!("CARGO_BIN_EXE_xetal-shader"))
+            .current_dir(&dir)
+            .args(args)
+            .output()
+            .expect("runs");
+        let said = String::from_utf8_lossy(&out.stdout).into_owned();
+        assert_eq!(
+            said,
+            "out/color.wgsl\nout/color.interface.json\nout/color.map.json\n"
+        );
+        let read = |name: &str| std::fs::read(dir.join("out").join(name)).expect("a file");
+        made.push([
+            read("color.wgsl"),
+            read("color.interface.json"),
+            read("color.map.json"),
+        ]);
+    }
+    assert!(made[0] == made[1]);
+}
+
+#[test]
+fn an_interface_is_asked_for_rightly() {
+    let file = "examples/triangle/Triangle.xtl";
+    let compile = |more: &[&str]| run(&[&["compile", file][..], more].concat());
+    for (more, part) in [
+        (&["--interface", "flat-v1"][..], "give --fragment NAME"),
+        (
+            &["--interface", "lit-v9", "--fragment", "c_olor"][..],
+            "no interface `lit-v9`",
+        ),
+        (
+            &[
+                "--interface",
+                "flat-v1",
+                "--fragment",
+                "c_olor",
+                "--vertex",
+                "v_",
+            ][..],
+            "ask GP2",
+        ),
+        (
+            &[
+                "--interface",
+                "flat-v1",
+                "--fragment",
+                "c_olor",
+                "--params",
+                "c:3",
+            ][..],
+            "parameters are the interface's",
+        ),
+        (&["--fragment", "c_olor"][..], "go with --interface"),
+        (&["--function", "c_olor"][..], "--params"),
+    ] {
+        let (code, out, err) = compile(more);
+        assert!(
+            code == 2 && out.is_empty() && err.contains(part),
+            "{more:?}: {err}"
+        );
+    }
+    let (code, _, err) = run(&[
+        "compile",
+        "examples/live/Live.xtl",
+        "--interface",
+        "flat-v1",
+        "--fragment",
+        "u_nit",
+    ]);
+    assert!(code == 1 && err.ends_with("flat-v1 wants a fragment function that gives vec4<f32>, and this one gives vec3<f32>\n"), "{err}");
+}

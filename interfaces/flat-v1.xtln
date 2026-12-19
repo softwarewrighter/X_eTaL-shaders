@@ -1,0 +1,27 @@
+## flat-v1, version 1: unlit triangles with a color at each corner, as
+## X_eTaL-graphics draws its triangle (shaders/wgsl/triangle.wgsl and
+## crates/graphics-scenes/src/triangle.rs). A fragment function is given
+## the values between the stages, in order, and gives the color.
+
+name := "flat-v1"
+version := 1
+
+## The entry points' names, as the pipeline asks for them.
+entries := (("vertex", "vs_main"), ("fragment", "fs_main"))
+
+## The vertex buffer, one row for each attribute: two Floats of position
+## in clip space, then three of color.
+## table
+vertexIn := (("name", "position" "color"), ("location", 0 1), ("type", "vec2<f32>" "vec3<f32>"))
+
+## The vertex input that is the position, its depth 0 and w 1 added.
+position := "position"
+
+## What the vertex stage gives the fragment stage, interpolated across
+## the face. The default vertex stage copies the vertex input of the
+## same name.
+## table
+varying := (("name", 1 r_eshape e_nclose "color"), ("location", 1 r_eshape 0), ("type", 1 r_eshape e_nclose "vec3<f32>"))
+
+## What the fragment stage gives the color target.
+fragmentOut := (("location", 0), ("type", "vec4<f32>"))

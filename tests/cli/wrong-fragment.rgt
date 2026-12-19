@@ -1,0 +1,2 @@
+command = "../../target/debug/xetal-shader compile ../../examples/live/Live.xtl --interface flat-v1 --fragment u_nit"
+exit_code = 1

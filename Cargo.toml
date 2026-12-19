@@ -2,7 +2,7 @@
 resolver = "3"
 # the pinned clones keep their own workspaces
 exclude = ["work"]
-members = ["crates/shader-cli", "crates/shader-live", "crates/shader-lower", "crates/shader-profile", "crates/shader-wgsl", "crates/wgsl-text"]
+members = ["crates/shader-cli", "crates/shader-interface", "crates/shader-module", "crates/shader-live", "crates/shader-lower", "crates/shader-profile", "crates/shader-wgsl", "crates/wgsl-text"]
 
 [workspace.package]
 version = "0.1.0"
@@ -25,6 +25,9 @@ xetal-gpu-xir = { path = "work/gpu/components/xir" }
 xetal-ir = { path = "work/gpu/work/xetal/components/core/crates/xetal-ir" }
 xetal-program = { path = "work/gpu/work/xetal/components/macro/crates/xetal-program" }
 xetal-types = { path = "work/gpu/work/xetal/components/types/crates/xetal-types" }
+xetal-xtln = { path = "work/gpu/work/xetal/components/xtln/crates/xetal-xtln" }
+shader-interface = { path = "crates/shader-interface" }
+shader-module = { path = "crates/shader-module" }
 # the version X_eTaL-graphics uses
 naga = "30.0.2"
 serde_json = "1"
