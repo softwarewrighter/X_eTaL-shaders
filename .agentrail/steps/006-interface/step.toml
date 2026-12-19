@@ -1,8 +1,9 @@
 number = 6
 slug = "interface"
-status = "in-progress"
+status = "completed"
 description = "Saga 1 step 5: interface (docs/plan.md S9, S10; asks GR2, GP6). flat-v1, the ..."
 role = "production"
 context_files = []
 created_at = "2026-12-15T13:12:51"
-commits = []
+completed_at = "2026-12-19T15:40:23"
+commits = ["fd3609c96dc0197e4e29c93b239a87b0ab0d2c25"]
